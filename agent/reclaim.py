@@ -8,7 +8,7 @@ import numpy as np
 
 from balanced import active_event
 from daily import DailyWorkflow
-from reclaim_board import SIZE, best_move, clear_lines, grid_center, read_board, read_piece
+from reclaim_board import SIZE, clear_lines, grid_center, read_board, read_piece, recovery_move
 from workflow import StepTimeout
 
 log = logging.getLogger('MaaMiXian')
@@ -18,11 +18,12 @@ def available_entries(image):
     """Classify the three lobby dots, returning None for ambiguous frames."""
     values = []
     for x in (578, 613, 648):
-        center = image[660:670, x - 5:x + 5, :3]
-        brightness = float(np.median(center.max(axis=2)))
-        if brightness >= 140:
+        dot = image[657:674, x - 8:x + 9, :3]
+        glowing = ((dot[:, :, 1] >= 132) & (dot[:, :, 2] >= 132)).mean()
+        dark = (dot.max(axis=2) <= 110).mean()
+        if glowing >= .29:
             values.append(True)
-        elif brightness <= 110:
+        elif glowing <= .06 and dark >= .55:
             values.append(False)
         else:
             return None
@@ -38,12 +39,16 @@ class ReclaimWorkflow(DailyWorkflow):
 
     def remaining_entries(self):
         self.step('Reclaim.Lobby')
-        first = available_entries(self.snapshot())
-        time.sleep(.3)
-        second = available_entries(self.snapshot())
-        if first != second or second is None:
-            raise StepTimeout('垦荒体力点识别不稳定')
-        return second
+        deadline = time.monotonic() + self.step_ms / 1000
+        previous = None
+        while time.monotonic() < deadline:
+            image = self.snapshot()
+            count = available_entries(image) if self.hit('Reclaim.Lobby', image) else None
+            if count is not None and count == previous:
+                return count
+            previous = count
+            time.sleep(.3)
+        raise StepTimeout('垦荒体力点识别不稳定')
 
     def settle(self):
         self.step('Reclaim.Settle', click=True)
@@ -102,12 +107,12 @@ class ReclaimWorkflow(DailyWorkflow):
     def play_high_score(self):
         self.step('Reclaim.Settle')  # Verify the board, without clicking settlement.
         state, board, tray, _ = self.board_state()
-        misses = 0
+        misses = []
         moves = 0
         reason = '棋盘读数未稳定'
         deadline = time.monotonic() + 900
         while state == 'board' and time.monotonic() < deadline:
-            move = best_move(board, tray)
+            move = recovery_move(board, tray, misses)
             if move is None:
                 # The game shows the result automatically when no pieces fit.
                 try:
@@ -121,14 +126,16 @@ class ReclaimWorkflow(DailyWorkflow):
                 reason = '未找到可靠落点'
                 break
             piece, row, col = move
-            self.drag_piece(piece, row, col, misses)
+            key = (piece.slot, row, col)
+            retry = misses.count(key)
+            self.drag_piece(piece, row, col, retry)
             state, updated, next_tray, _ = self.board_state()
             if state != 'board':
                 break
             signature = lambda items: tuple((item.slot, item.cells) for item in items)
             if updated != board or signature(next_tray) != signature(tray):
                 moves += 1
-                misses = 0
+                misses.clear()
                 placed = sum(1 << ((row + r) * SIZE + col + c) for r, c in piece.cells)
                 expected, lines = clear_lines(board | placed)
                 if updated == expected:
@@ -137,8 +144,10 @@ class ReclaimWorkflow(DailyWorkflow):
                 else:
                     log.info('放置后棋盘与预期不同，按实况重新规划')
             else:
-                misses += 1
-                if misses >= 4:
+                misses.append(key)
+                log.info('牌槽 %d 拖到 %d 行 %d 列未改变棋盘，尝试其他落点或地块',
+                         piece.slot + 1, row + 1, col + 1)
+                if len(misses) >= 10:
                     reason = '连续放置未改变棋盘'
                     break
             board, tray = updated, next_tray

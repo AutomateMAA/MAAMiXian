@@ -8,7 +8,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'agent'))
 from reclaim import ReclaimWorkflow, available_entries
-from reclaim_board import COLS, ROWS, Piece, best_move, clear_lines, grid_center, placements, read_board
+from reclaim_board import COLS, ROWS, Piece, best_move, clear_lines, grid_center, placements, read_board, recovery_move
 from workflow import StepTimeout
 
 
@@ -29,6 +29,16 @@ class ReclaimTests(unittest.TestCase):
             self.assertEqual(available_entries(image), number)
         image[660:670, 573:583] = 70
         self.assertIsNone(available_entries(image))
+
+    def test_lobby_waits_for_two_matching_reads_after_animation(self):
+        workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
+        workflow.step_ms = 5000
+        workflow.step = Mock()
+        workflow.hit = Mock(return_value=True)
+        workflow.snapshot = Mock(return_value=np.zeros((720, 1280, 3)))
+        with patch('reclaim.available_entries', side_effect=[None, 1, 2, 2]), patch('reclaim.time.sleep'):
+            self.assertEqual(workflow.remaining_entries(), 2)
+        self.assertEqual(workflow.snapshot.call_count, 4)
 
     def test_stops_when_settlement_did_not_reduce_entries(self):
         workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
@@ -66,6 +76,20 @@ class ReclaimTests(unittest.TestCase):
         piece, row, col = best_move(board, (single, bar))
         self.assertEqual((piece.slot, row, col), (0, 0, 0))
         mask = next(mask for r, c, mask in placements(piece.cells) if (r, c) == (row, col))
+        self.assertEqual(board & mask, 0)
+
+    def test_failed_preferred_placement_switches_to_other_piece(self):
+        rows = ('##..#..#', '##.#####', '#.####.#', '..#.##.#',
+                '##..##.#', '###.....', '#.......', '##...###')
+        board = sum(1 << (r * 8 + c) for r, line in enumerate(rows)
+                    for c, cell in enumerate(line) if cell == '#')
+        elbow = Piece(0, ((0, 2), (1, 2), (2, 0), (2, 1), (2, 2)), (0, 0), (1, 2))
+        zigzag = Piece(2, ((0, 0), (0, 1), (1, 1), (1, 2)), (0, 0), (0, 1))
+        piece, row, col = recovery_move(board, (elbow, zigzag), [])
+        self.assertEqual(piece.slot, 0)
+        next_piece, next_row, next_col = recovery_move(board, (elbow, zigzag), [(piece.slot, row, col)])
+        self.assertEqual(next_piece.slot, 2)
+        mask = next(m for r, c, m in placements(next_piece.cells) if (r, c) == (next_row, next_col))
         self.assertEqual(board & mask, 0)
 
     def test_high_score_runs_instead_of_immediate_settlement(self):

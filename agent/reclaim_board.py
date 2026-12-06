@@ -1,5 +1,6 @@
 """Read the 8×8 reclamation grid and plan placements across the visible tray."""
 
+from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -165,3 +166,33 @@ def best_move(board, pieces, excluded=()):
         return None
     slot, row, col = best
     return by_slot[slot], row, col
+
+
+def recovery_move(board, pieces, misses):
+    if not misses:
+        return best_move(board, pieces)
+
+    attempts = Counter(misses)
+    last_slot = misses[-1][0]
+    # Try an untouched placement with another piece before adjusting the same
+    # piece's touch offset. In particular, a failed L block needn't end the turn.
+    last_piece = next((piece for piece in pieces if piece.slot == last_slot), None)
+    same_slot = {
+        (last_slot, row, col) for row, col, _ in placements(last_piece.cells)
+    } if last_piece else set()
+    if len(misses) < 5:
+        move = best_move(board, pieces, attempts.keys() | same_slot)
+        if move is not None:
+            return move
+        move = best_move(board, pieces, attempts)
+        if move is not None:
+            return move
+
+    # Try other offsets only after giving the untouched placements a chance.
+    # Each placement may be attempted with at most four distinct offsets.
+    exhausted = {move for move, count in attempts.items() if count >= 4}
+    exhausted.add(misses[-1])
+    move = best_move(board, pieces, exhausted)
+    if move is not None:
+        return move
+    return best_move(board, pieces, {move for move, count in attempts.items() if count >= 4})
