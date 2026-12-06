@@ -50,7 +50,8 @@ class ReclaimWorkflow(DailyWorkflow):
         state = self.step(['Reclaim.Result', 'Reclaim.ConfirmTitle'])
         if state == 'Reclaim.ConfirmTitle':
             self.step('Reclaim.Confirm', click=True)
-            self.step('Reclaim.Result')
+            if self.step(['Reclaim.Result', 'Reclaim.Lobby']) == 'Reclaim.Lobby':
+                return
         self.exit_result()
 
     def exit_result(self):
@@ -62,6 +63,7 @@ class ReclaimWorkflow(DailyWorkflow):
     def board_state(self):
         """Wait for the tray and board to stop changing after a placement."""
         previous = None
+        reason = '未认出棋盘'
         deadline = time.monotonic() + self.step_ms / 1000
         while time.monotonic() < deadline:
             image = self.snapshot()
@@ -70,6 +72,8 @@ class ReclaimWorkflow(DailyWorkflow):
             if self.hit('Reclaim.Settle', image):
                 board = read_board(image)
                 tray = tuple(piece for slot in range(3) if (piece := read_piece(image, slot)))
+                reason = ('棋盘有过多不确定格' if board is None else
+                          '暂未识别到候选地块' if not tray else '棋盘或地块仍在变化')
                 key = board, tuple((piece.slot, piece.cells) for piece in tray)
                 if board is not None and tray and key == previous:
                     return 'board', board, tray, image
@@ -77,6 +81,7 @@ class ReclaimWorkflow(DailyWorkflow):
             else:
                 previous = None
             time.sleep(.3)
+        log.warning('垦荒棋盘读取超时：%s', reason)
         return 'unknown', 0, (), None
 
     def drag_piece(self, piece, row, col, retry):
@@ -99,6 +104,7 @@ class ReclaimWorkflow(DailyWorkflow):
         state, board, tray, _ = self.board_state()
         misses = 0
         moves = 0
+        reason = '棋盘读数未稳定'
         deadline = time.monotonic() + 900
         while state == 'board' and time.monotonic() < deadline:
             move = best_move(board, tray)
@@ -112,6 +118,7 @@ class ReclaimWorkflow(DailyWorkflow):
                 else:
                     self.exit_result()
                     return
+                reason = '未找到可靠落点'
                 break
             piece, row, col = move
             self.drag_piece(piece, row, col, misses)
@@ -132,14 +139,15 @@ class ReclaimWorkflow(DailyWorkflow):
             else:
                 misses += 1
                 if misses >= 4:
-                    log.warning('连续放置未改变棋盘，停止拖动')
+                    reason = '连续放置未改变棋盘'
                     break
             board, tray = updated, next_tray
         if state == 'result':
             self.exit_result()
         else:
-            log.info('垦荒高分模式结束，已确认放置 %d 块', moves)
-            self.settle()
+            if time.monotonic() >= deadline:
+                reason = '达到单局运行时限'
+            raise StepTimeout(f'垦荒高分模式已放置 {moves} 块：{reason}，保留当前对局')
 
     def reclaim(self):
         config = json.loads((self.root / 'resource/config/event_farming.json').read_text(encoding='utf-8'))
@@ -149,6 +157,12 @@ class ReclaimWorkflow(DailyWorkflow):
         image = self.snapshot()
         if self.hit('Reclaim.Result', image):
             self.exit_result()
+        elif self.hit('Reclaim.ConfirmTitle', image):
+            self.step('Reclaim.CancelSettle', click=True)
+            if self.high_score:
+                self.play_high_score()
+            else:
+                self.settle()
         elif self.hit('Reclaim.Settle', image):
             log.info('继续上次未完成的垦荒对局')
             if self.high_score:

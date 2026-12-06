@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'agent'))
 from reclaim import ReclaimWorkflow, available_entries
 from reclaim_board import COLS, ROWS, Piece, best_move, clear_lines, placements
+from workflow import StepTimeout
 
 
 class ReclaimTests(unittest.TestCase):
@@ -85,3 +86,32 @@ class ReclaimTests(unittest.TestCase):
             'begin': [1138, 175], 'end': [453, 187],
         }})
         self.assertEqual(workflow.ctx.tasker.controller.mock_calls, [])
+
+    def test_high_score_keeps_game_open_when_board_read_times_out(self):
+        workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
+        workflow.step = Mock()
+        workflow.settle = Mock()
+        piece = Piece(0, ((0, 0),), (1138, 175), (0, 0))
+        workflow.board_state = Mock(side_effect=[
+            ('board', 0, (piece,), None), ('unknown', 0, (), None),
+        ])
+        workflow.drag_piece = Mock()
+        with self.assertRaisesRegex(StepTimeout, '保留当前对局'):
+            workflow.play_high_score()
+        workflow.drag_piece.assert_called_once()
+        workflow.settle.assert_not_called()
+
+    def test_high_score_cancels_existing_early_settlement_dialog(self):
+        workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
+        workflow.root = ROOT
+        workflow.high_score = True
+        workflow.snapshot = Mock()
+        workflow.hit = Mock(side_effect=lambda name, _: name == 'Reclaim.ConfirmTitle')
+        workflow.step = Mock()
+        workflow.play_high_score = Mock()
+        workflow.remaining_entries = Mock(return_value=0)
+        with patch('reclaim.active_event', return_value=True):
+            self.assertTrue(workflow.reclaim())
+        workflow.step.assert_any_call('Reclaim.CancelSettle', click=True)
+        self.assertNotIn(call('Reclaim.Confirm', click=True), workflow.step.call_args_list)
+        workflow.play_high_score.assert_called_once()

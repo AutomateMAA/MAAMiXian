@@ -115,7 +115,7 @@
   },
   "Reclaim.ConfirmTitle": {
     "recognition": "OCR",
-    "expected": "^提前结算[？?]?$",
+    "expected": "确认\\s*提前结算",
     "roi": [
       270,
       185,
@@ -139,13 +139,22 @@
   },
   "Reclaim.Confirm": {
     "recognition": "OCR",
-    "expected": "^(确认|确定|结算)$",
+    "expected": "^退出$",
     "roi": [
-      400,
-      355,
-      480,
-      185
+      707,
+      420,
+      195,
+      49
     ],
+    "threshold": 0.72,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.CancelSettle": {
+    "recognition": "OCR",
+    "expected": "^返回$",
+    "roi": [450, 420, 187, 49],
     "threshold": 0.72,
     "action": "Click",
     "timeout": 5000,

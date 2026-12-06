@@ -36,6 +36,7 @@ def pixel_bounds(mask, minimum=10):
 
 def read_board(image):
     board = 0
+    uncertain = 0
     for row in range(SIZE):
         for col in range(SIZE):
             x, y = grid_center(row, col)
@@ -44,9 +45,12 @@ def read_board(image):
             value = float(np.median(patch.max(axis=2)))
             if chroma >= 23 or value >= 117:
                 board |= 1 << (row * SIZE + col)
-            elif chroma > 20 or not 73 <= value <= 110:
-                return None
-    return board
+            elif not (chroma <= 22 and 73 <= value <= 112):
+                # One ambiguous cell should not invalidate the whole board.
+                # Reserve it so the planner cannot drop a piece over it.
+                board |= 1 << (row * SIZE + col)
+                uncertain += 1
+    return board if uncertain <= 4 else None
 
 
 def read_piece(image, slot):
