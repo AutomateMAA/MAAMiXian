@@ -26,7 +26,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.root = ROOT
         workflow.high_score = False
         workflow.snapshot = Mock()
-        workflow.hit = Mock(return_value=True)
+        workflow.hit = Mock(side_effect=lambda name, _: name == 'Reclaim.Lobby')
         workflow.step = Mock()
         workflow.settle = Mock()
         workflow.remaining_entries = Mock(side_effect=[3, 3])
@@ -64,7 +64,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.root = ROOT
         workflow.high_score = True
         workflow.snapshot = Mock()
-        workflow.hit = Mock(return_value=True)
+        workflow.hit = Mock(side_effect=lambda name, _: name == 'Reclaim.Lobby')
         workflow.step = Mock()
         workflow.settle = Mock()
         workflow.play_high_score = Mock()
@@ -73,3 +73,15 @@ class ReclaimTests(unittest.TestCase):
             self.assertTrue(workflow.reclaim())
         workflow.play_high_score.assert_called_once()
         workflow.settle.assert_not_called()
+
+    def test_drag_posts_single_native_swipe(self):
+        workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
+        workflow.remaining = Mock()
+        workflow.ctx = Mock()
+        piece = Piece(0, ((0, 0),), (1138, 175), (0, 0))
+        with patch('reclaim.time.sleep'):
+            workflow.drag_piece(piece, 0, 0, 0)
+        workflow.ctx.run_task.assert_called_once_with('Reclaim.Drag', {'Reclaim.Drag': {
+            'begin': [1138, 175], 'end': [453, 187],
+        }})
+        self.assertEqual(workflow.ctx.tasker.controller.mock_calls, [])

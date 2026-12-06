@@ -80,6 +80,7 @@ try {
     Push-Location -LiteralPath $app
     try { & ./python/python.exe -B -X utf8 ./agent/main.py --check }
     finally { Pop-Location }
+    & python -X utf8 "$work/project/tools/configure_profiles.py" $app
     $archive = Join-Path $dist "MaaMiXian-v$version-win-x64-MFAA.zip"
     if (Test-Path -LiteralPath $archive) { Remove-Item -LiteralPath $archive }
     [IO.Compression.ZipFile]::CreateFromDirectory($app, $archive)

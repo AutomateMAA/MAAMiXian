@@ -127,6 +127,16 @@
     "timeout": 5000,
     "next": []
   },
+  "Reclaim.Drag": {
+    "recognition": "DirectHit",
+    "action": "Swipe",
+    "begin": [1138, 175],
+    "end": [453, 187],
+    "duration": 850,
+    "end_hold": 320,
+    "timeout": 5000,
+    "next": []
+  },
   "Reclaim.Confirm": {
     "recognition": "OCR",
     "expected": "^(确认|确定|结算)$",

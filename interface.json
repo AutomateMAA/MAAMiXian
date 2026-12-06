@@ -20,6 +20,13 @@
       "path": [
         "./resource"
       ]
+    },
+    {
+      "name": "Minigames",
+      "label": "物华弥新 · 小游戏",
+      "path": [
+        "./resource"
+      ]
     }
   ],
   "task": [
@@ -33,6 +40,9 @@
       ],
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -42,6 +52,9 @@
       "description": "已完成时先一键领取，再统一外勤；统一召回等未支持状态超时后返回主页并继续下一任务。",
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -54,6 +67,9 @@
       ],
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -66,6 +82,9 @@
       "description": "默认使用第一种茶叶，按设置次数泡茶；优先邀请红心小于10的器者，对话优先红心选项，否则选最下方，完成后返回主页。",
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -75,6 +94,9 @@
       "entry": "Mail",
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -87,6 +109,9 @@
       ],
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -96,6 +121,9 @@
       "entry": "FreeShop",
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -105,6 +133,9 @@
       "entry": "Guild",
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -119,6 +150,9 @@
       "description": "分别控制收取资源、获取感应和博行易物机；关闭奖励弹窗后返回主页，易物机投币一次。",
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -134,6 +168,9 @@
       "description": "九种材料关速通，指定总次数或刷到当前体力不足；支持保留体力和好感满时一键调整。",
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -149,6 +186,9 @@
       ],
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -158,6 +198,9 @@
       "description": "通过MaaFramework结束物华弥新应用进程，建议放在日常队列最后。",
       "group": [
         "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -170,6 +213,9 @@
       "description": "活动期间消耗当前体力，可选择刷次数或自动摆放地块争取高分。",
       "option": [
         "ReclaimMode"
+      ],
+      "resource": [
+        "Minigames"
       ]
     }
   ],
@@ -1158,6 +1204,70 @@
     {
       "name": "minigames",
       "label": "各种小游戏"
+    }
+  ],
+  "preset": [
+    {
+      "name": "日常任务",
+      "task": [
+        {
+          "name": "StartUp",
+          "enabled": false
+        },
+        {
+          "name": "GeneralTraining",
+          "enabled": false
+        },
+        {
+          "name": "Recruitment",
+          "enabled": false
+        },
+        {
+          "name": "Tea",
+          "enabled": false
+        },
+        {
+          "name": "Mail",
+          "enabled": false
+        },
+        {
+          "name": "TaskRewards",
+          "enabled": false
+        },
+        {
+          "name": "FreeShop",
+          "enabled": false
+        },
+        {
+          "name": "Guild",
+          "enabled": false
+        },
+        {
+          "name": "CompanyCollect",
+          "enabled": false
+        },
+        {
+          "name": "StaminaFarm",
+          "enabled": false
+        },
+        {
+          "name": "BalancedFarm",
+          "enabled": false
+        },
+        {
+          "name": "ShutDown",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "各种小游戏",
+      "task": [
+        {
+          "name": "EventReclaim",
+          "enabled": false
+        }
+      ]
     }
   ]
 }

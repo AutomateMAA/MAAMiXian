@@ -8,9 +8,7 @@ import numpy as np
 
 from balanced import active_event
 from daily import DailyWorkflow
-from reclaim_board import (
-    SIZE, STEP, best_move, clear_lines, grid_center, pixel_bounds, read_board, read_piece,
-)
+from reclaim_board import SIZE, best_move, clear_lines, grid_center, read_board, read_piece
 from workflow import StepTimeout
 
 log = logging.getLogger('MaaMiXian')
@@ -81,54 +79,29 @@ class ReclaimWorkflow(DailyWorkflow):
             time.sleep(.3)
         return 'unknown', 0, (), None
 
-    def drag_piece(self, piece, row, col, before, retry):
-        controller = self.ctx.tasker.controller
-        source_x, source_y = piece.source
+    def drag_piece(self, piece, row, col, retry):
         grab_row, grab_col = piece.grab
         dest_x, dest_y = grid_center(row + grab_row, col + grab_col)
-        if not controller.post_touch_down(source_x, source_y).wait().succeeded:
-            raise StepTimeout('未能拿起垦荒地块')
-        try:
-            probe_x, probe_y = 325, 385
-            if not controller.post_touch_move(probe_x, probe_y).wait().succeeded:
-                raise StepTimeout('垦荒地块拖动失败')
-            time.sleep(.2)
-            held = self.snapshot()
-            # Measure the drag image off the board so row highlights do not
-            # interfere. Its center need not coincide with the touch point.
-            x0, y0 = 118, 181
-            delta = np.abs(
-                held[y0:590, x0:533, :3].astype(np.int16)
-                - before[y0:590, x0:533, :3]
-            )
-            box = pixel_bounds(delta.max(axis=2) > 28, minimum=17)
-            offset_x, offset_y = 0, (24 if retry % 2 == 0 else 0)
-            if box is not None:
-                x1, y1, x2, y2 = box
-                width = (max(c for _, c in piece.cells) + 1) * STEP
-                height = (max(r for r, _ in piece.cells) + 1) * STEP
-                if abs(x2 - x1 - width) <= 15 and abs(y2 - y1 - height) <= 15:
-                    offset_x = round(probe_x - (x0 + x1 + (grab_col + .5) * STEP))
-                    offset_y = round(probe_y - (y0 + y1 + (grab_row + .5) * STEP))
-            if abs(offset_x) > STEP or abs(offset_y) > STEP:
-                raise StepTimeout('地块拖动偏移异常')
-            if not controller.post_touch_move(dest_x + offset_x, dest_y + offset_y).wait().succeeded:
-                raise StepTimeout('未能将地块移到棋盘')
-            time.sleep(.32)
-        finally:
-            released = controller.post_touch_up().wait().succeeded
-        if not released:
-            raise StepTimeout('未能放下垦荒地块')
+        offset_y = (24, 0, 48, -24)[retry]
+        # Keep the entire touch gesture inside the framework. Splitting it
+        # around a screenshot caused a native access violation on MuMu.
+        self.remaining()
+        result = self.ctx.run_task('Reclaim.Drag', {'Reclaim.Drag': {
+            'begin': list(piece.source),
+            'end': [dest_x, dest_y + offset_y],
+        }})
+        if result is None or not result.status.succeeded:
+            raise StepTimeout('垦荒地块拖动失败')
         time.sleep(.85)
 
     def play_high_score(self):
         self.step('Reclaim.Settle')  # Verify the board, without clicking settlement.
-        state, board, tray, image = self.board_state()
-        misses = []
+        state, board, tray, _ = self.board_state()
+        misses = 0
         moves = 0
         deadline = time.monotonic() + 900
         while state == 'board' and time.monotonic() < deadline:
-            move = best_move(board, tray, misses)
+            move = best_move(board, tray)
             if move is None:
                 # The game shows the result automatically when no pieces fit.
                 try:
@@ -141,14 +114,14 @@ class ReclaimWorkflow(DailyWorkflow):
                     return
                 break
             piece, row, col = move
-            self.drag_piece(piece, row, col, image, len(misses))
-            state, updated, next_tray, image = self.board_state()
+            self.drag_piece(piece, row, col, misses)
+            state, updated, next_tray, _ = self.board_state()
             if state != 'board':
                 break
             signature = lambda items: tuple((item.slot, item.cells) for item in items)
             if updated != board or signature(next_tray) != signature(tray):
                 moves += 1
-                misses.clear()
+                misses = 0
                 placed = sum(1 << ((row + r) * SIZE + col + c) for r, c in piece.cells)
                 expected, lines = clear_lines(board | placed)
                 if updated == expected:
@@ -157,8 +130,8 @@ class ReclaimWorkflow(DailyWorkflow):
                 else:
                     log.info('放置后棋盘与预期不同，按实况重新规划')
             else:
-                misses.append((piece.slot, row, col))
-                if len(misses) >= 4:
+                misses += 1
+                if misses >= 4:
                     log.warning('连续放置未改变棋盘，停止拖动')
                     break
             board, tray = updated, next_tray
@@ -174,7 +147,15 @@ class ReclaimWorkflow(DailyWorkflow):
             log.info('山河有灵不在活动期，跳过垦荒拓野')
             return True
         image = self.snapshot()
-        if not self.hit('Reclaim.Lobby', image):
+        if self.hit('Reclaim.Result', image):
+            self.exit_result()
+        elif self.hit('Reclaim.Settle', image):
+            log.info('继续上次未完成的垦荒对局')
+            if self.high_score:
+                self.play_high_score()
+            else:
+                self.settle()
+        elif not self.hit('Reclaim.Lobby', image):
             if not self.hit('Balance.ShanheReady', image):
                 self.step('Recruitment.VerifyHome')
                 self.step('Balance.ShanheEntry', click=True)
