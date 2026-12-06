@@ -6,6 +6,10 @@ from workflow import Workflow, StepTimeout
 log=logging.getLogger('MaaMiXian')
 
 class DailyWorkflow(Workflow):
+    def __init__(self, context, params, root):
+        super().__init__(context, params, root)
+        self.claim_travel = params.get('claim_travel', True)
+
     def hit(self,name,image=None,overrides=None):
         result=self.ctx.run_recognition(name,image if image is not None else self.snapshot(),overrides)
         return result if result and result.hit else None
@@ -27,25 +31,43 @@ class DailyWorkflow(Workflow):
         self.clear_reward('Daily.MailClear')
         return self.home()
 
-    def claim_tab(self,tab):
+    def claim_tab(self,tab,claim='Daily.TaskClaim',clear='Daily.TaskClear'):
         self.step(tab,click=True)
         try:
-            self.step('Daily.TaskClaim',click=True)
+            self.step(claim,click=True)
         except StepTimeout:
             if self.ctx.tasker.stopping:raise
             log.info('%s 未发现全部领取，跳过该页',tab)
             return
         time.sleep(.8)
-        self.clear_reward('Daily.TaskClear')
+        if clear == 'Daily.TravelReady':
+            if self.step(['Daily.Reward',clear]) == 'Daily.Reward':
+                self.step('Daily.Reward',click=True)
+                for _ in range(2):
+                    if not self.hit('Daily.Reward'):
+                        break
+                    self.step('Daily.Reward',click=True)
+            self.step(clear)
+        else:
+            self.clear_reward(clear)
 
     def rewards(self):
         self.step('Daily.TasksOpen',click=True)
         self.claim_tab('Daily.DailyTab')
         self.claim_tab('Daily.WeeklyTab')
+        if self.claim_travel:
+            self.home()
+            self.step('Daily.TravelOpen',click=True)
+            self.step('Daily.TravelReady')
+            self.claim_tab('Daily.TravelTasks','Daily.TravelClaim','Daily.TravelReady')
+            self.claim_tab('Daily.TravelRewards','Daily.TravelClaim','Daily.TravelReady')
         return self.home()
 
     def guild(self):
-        self.step('Daily.GuildOpen',click=True)
+        if self.hit('Company.Ready'):
+            self.home()
+        self.step('Recruitment.VerifyHome')
+        self.step(['Daily.GuildOpen','Daily.GuildOpenText'],click=True)
         # The completed marker belongs to the map underneath the delayed reward.
         # Give that overlay time to arrive before accepting the marker.
         time.sleep(2.5)
@@ -68,6 +90,18 @@ class DailyWorkflow(Workflow):
         raise StepTimeout('行会返回主页失败')
 
     def home(self):
+        if self.hit('Company.Ready'):
+            if self.hit('Daily.Reward'):
+                self.step('Daily.Reward',click=True)
+            self.step('Company.Back',click=True)
+            self.step('Recruitment.VerifyHome')
+            return True
+        if self.hit('Daily.TravelBack'):
+            if self.hit('Daily.Reward'):
+                self.step('Daily.Reward',click=True)
+            self.step('Daily.TravelBack',click=True)
+            self.step('Recruitment.VerifyHome')
+            return True
         # Guild has only a back arrow. Verify its header before using that arrow.
         if self.hit('Daily.GuildBack'):
             if self.hit('Daily.Reward'):self.clear_reward('Daily.GuildBack')
@@ -79,7 +113,11 @@ class DailyWorkflow(Workflow):
             self.step('Daily.TaskHome',click=True)
             self.step('Recruitment.VerifyHome')
             return True
-        return super().home()
+        previous_deadline = self.deadline
+        try:
+            return super().home()
+        finally:
+            self.deadline = previous_deadline
 
     def free_shop(self):
         self.step('Daily.ShopOpen',click=True)

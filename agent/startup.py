@@ -8,6 +8,11 @@ log=logging.getLogger('MaaMiXian')
 
 
 class StartupWorkflow(DailyWorkflow):
+    def __init__(self, context, params, root):
+        super().__init__(context, params, root)
+        if params.get('game_channel') == 'bilibili':
+            self.nodes['Startup.Launch']['package'] = 'com.cipaishe.wuhua.bilibili'
+
     def launch(self):
         node=dict(self.nodes['Startup.Launch'],next=[],on_error=[])
         result=self.ctx.run_task('Startup.Launch',{'Startup.Launch':node})
@@ -18,8 +23,11 @@ class StartupWorkflow(DailyWorkflow):
     def startup(self):
         known=['Daily.Reward','Startup.PromoClose','Startup.SignInReady','Startup.NoticeReady','Startup.Enter','Recruitment.VerifyHome']
         image=self.snapshot()
-        if not any(self.hit(name,image) for name in known):
+        if self.nodes['Startup.Launch']['package'] != 'com.cipaishe.laigu' or not any(
+            self.hit(name,image) for name in known
+        ):
             self.launch()
+            time.sleep(2)
         deadline=time.monotonic()+180
         home_since=None
         next_enter=0

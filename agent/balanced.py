@@ -125,8 +125,10 @@ class BalancedWorkflow(FarmingWorkflow):
         if not active_event(cfg):raise StepTimeout('活动未开始或已经结束，普通关均衡暂不支持')
         self.step(cfg['entry_node'],click=True);self.step(cfg['ready_node'])
         self.step(cfg['battle_node'],click=True);self.step(cfg['map_node'])
-        self.step(cfg['selected_node'])  # never guess a different mode
-        pattern=re.escape(cfg['stage_prefix'])+r'\s*[·.：:]?\s*0?'+str(int(stage))+r'(?:$|\s)'
+        if cfg.get('tab_node') and not self.matched(cfg['selected_node']):
+            self.step(cfg['tab_node'],click=True)
+        self.step(cfg['selected_node'])
+        pattern=re.escape(cfg['stage_prefix'])+r'\s*[·•・.：:]?\s*0?'+str(int(stage))+r'(?!\d)'
         node=self.nodes[cfg['stage_node']];node['expected']=pattern
         self.nodes['Stamina.VerifyStage']['expected']=pattern
         for attempt in range(cfg.get('max_stage_swipes',12)+1):

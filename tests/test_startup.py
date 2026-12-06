@@ -9,6 +9,7 @@ from workflow import StepTimeout
 class StartupTests(unittest.TestCase):
     def flow(self,initial):
         w=StartupWorkflow.__new__(StartupWorkflow);page=[initial]
+        w.nodes={'Startup.Launch':{'package':'com.cipaishe.laigu'}}
         w.snapshot=Mock(side_effect=lambda:page[0])
         matches={'notice':'Startup.NoticeReady','enter':'Startup.Enter','signin':'Startup.SignInReady','home':'Recruitment.VerifyHome'}
         w.hit=Mock(side_effect=lambda name,image:name==matches.get(image))
@@ -30,6 +31,12 @@ class StartupTests(unittest.TestCase):
     def test_already_home_never_relaunches_or_clicks(self):
         w,_=self.flow('home');self.assertTrue(self.run_fast(w))
         w.launch.assert_not_called();w.step.assert_not_called()
+
+    def test_bilibili_launches_selected_app_even_from_home(self):
+        w,_=self.flow('home')
+        w.nodes['Startup.Launch']['package']='com.cipaishe.wuhua.bilibili'
+        self.assertTrue(self.run_fast(w))
+        w.launch.assert_called_once()
 
     def test_signin_arriving_after_home_is_closed_before_completion(self):
         w,page=self.flow('home');captures=[0]

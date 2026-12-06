@@ -1,10 +1,10 @@
-# MaaMiXian · 五花米线
+# MaaMiXian · 物华弥新
 
-基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 的独立游戏资源项目。当前版本为 1.0.0，包含启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取和日常领取。器者征集支持可选的一键加速循环，默认关闭加速。详细设置见 [执行节奏、超时与加速说明](docs/acceleration.md)。
+基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 的独立游戏资源项目。当前版本为 1.1.0，包含启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取和日常领取。器者征集支持可选的一键加速循环，默认关闭加速。详细设置见 [执行节奏、超时与加速说明](docs/acceleration.md)。
 
 ## 当前任务
 
-[智能均衡刷材料（活动）](docs/balanced.md)：扫描12种资源库存，优先刷数量最少的材料，每次任务扫描一次；活动时间及掉落独立配置。无渡风花已于 2026-12-03 结束，任务会跳过，待更新下一期活动配置后可用。
+[智能均衡刷材料（活动）](docs/balanced.md)：扫描 12 种蓝、金材料库存，优先刷数量最少的材料。每次任务只扫描一次。当前适配山河有灵 → 持正护法 → 兴波 04–09。
 
 [启动游戏](docs/startup.md)：放在队列首位，启动应用并处理公告、进入和签到，确认主页后完成。支持签到奖励和连续推广弹窗的关闭。配套“关闭游戏”任务放在队列末尾，通过MaaFramework结束游戏应用进程。
 
@@ -31,7 +31,7 @@
 
 ## 安装
 
-从 Release 下载 `MaaMiXian-v版本-project.zip`，配合官方 MFAAvalonia Windows x64 客户端使用。首次安装、试打包和发布步骤见 [安装与发布](docs/release.md)。已有的本机调试环境见 [开发环境](docs/runtime.md)。
+从 Release 下载 Windows x64 的 `MaaMiXian-v版本-win-x64-MFAA.zip`，解压后运行 `MFAAvalonia.exe`。首次在客户端选择模拟器并配置任务。首次安装、试打包和发布步骤见 [安装与发布](docs/release.md)。已有的本机调试环境见 [开发环境](docs/runtime.md)。
 
 
 ## 文件说明

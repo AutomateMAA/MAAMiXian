@@ -385,5 +385,110 @@
       16,
       16
     ]
+  },
+  "Balance.ShanheEntry": {
+    "recognition": "TemplateMatch",
+    "template": "balance/ShanheEntry.png",
+    "roi": [
+      0,
+      73,
+      270,
+      100
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.ShanheReady": {
+    "recognition": "TemplateMatch",
+    "template": "balance/ShanheReady.png",
+    "roi": [
+      67,
+      9,
+      140,
+      47
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.ShanheBattle": {
+    "recognition": "TemplateMatch",
+    "template": "balance/ShanheBattle.png",
+    "roi": [
+      1012,
+      436,
+      235,
+      97
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.ShanheMap": {
+    "recognition": "TemplateMatch",
+    "template": "balance/ShanheMap.png",
+    "roi": [
+      66,
+      7,
+      140,
+      56
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.XingboSelected": {
+    "recognition": "TemplateMatch",
+    "template": "balance/XingboSelected.png",
+    "roi": [
+      372,
+      628,
+      95,
+      46
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.XingboTab": {
+    "recognition": "OCR",
+    "expected": "^兴波$",
+    "roi": [
+      355,
+      593,
+      139,
+      55
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.XingboStage": {
+    "recognition": "OCR",
+    "expected": "兴波\\s*[·•・.：:]?\\s*0?4(?!\\d)",
+    "roi": [
+      0,
+      75,
+      1260,
+      430
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": [],
+    "target_offset": [
+      -96,
+      62,
+      0,
+      0
+    ]
   }
 }

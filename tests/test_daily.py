@@ -36,13 +36,29 @@ class DailyTests(unittest.TestCase):
     counter[0]+=1
     if counter[0]==1:raise StepTimeout('没有全部领取')
   w.step.side_effect=step
+  w.claim_travel=False
   with patch('daily.time.sleep'):self.assertTrue(w.rewards())
   w.step.assert_any_call('Daily.WeeklyTab',click=True);w.clear_reward.assert_called_once()
+ def test_travel_checks_rewards_after_missing_task_claim(self):
+  w=DailyWorkflow.__new__(DailyWorkflow)
+  w.claim_travel=True;w.home=Mock(return_value=True);w.clear_reward=Mock()
+  w.ctx=SimpleNamespace(tasker=SimpleNamespace(stopping=False))
+  w.step=Mock(side_effect=lambda name,click=False: name)
+  original=w.step.side_effect
+  def step(name,click=False):
+   if name=='Daily.TravelClaim':
+    raise StepTimeout('没有全部领取')
+   return original(name,click)
+  w.step.side_effect=step
+  with patch('daily.time.sleep'):self.assertTrue(w.rewards())
+  w.step.assert_has_calls([call('Daily.TravelTasks',click=True),call('Daily.TravelClaim',click=True),
+                          call('Daily.TravelRewards',click=True),call('Daily.TravelClaim',click=True)])
+  self.assertEqual(w.home.call_count,2)
  def test_guild_returns_with_back_arrow(self):
   w=DailyWorkflow.__new__(DailyWorkflow);w.step=Mock(return_value='Daily.GuildDone')
   w.snapshot=Mock(return_value='map')
   captures=[0]
-  def hit(name,image):
+  def hit(name,image=None):
    if name=='Recruitment.VerifyHome':
     captures[0]+=1;return captures[0]>1
    return name=='Daily.GuildBack'
@@ -52,7 +68,7 @@ class DailyTests(unittest.TestCase):
  def test_guild_retries_reward_before_checking_sign_in(self):
   w=DailyWorkflow.__new__(DailyWorkflow);w.step=Mock(return_value='Daily.Reward')
   w.snapshot=Mock(return_value='home')
-  w.hit=Mock(side_effect=[True,None,None,True])
+  w.hit=Mock(side_effect=[False,True,None,None,True])
   with patch('daily.time.sleep'):self.assertTrue(w.guild())
   calls=w.step.call_args_list
   reward_clicks=[i for i,c in enumerate(calls) if c==call('Daily.Reward',click=True)]
@@ -61,7 +77,7 @@ class DailyTests(unittest.TestCase):
  def test_guild_handles_reward_arriving_after_done_marker(self):
   w=DailyWorkflow.__new__(DailyWorkflow);page=['map'];backs=[0]
   w.snapshot=Mock(side_effect=lambda:page[0]);w.clear_reward=Mock(side_effect=lambda _:page.__setitem__(0,'map'))
-  w.hit=Mock(side_effect=lambda name,image:name=={'map':'Daily.GuildBack','reward':'Daily.Reward','home':'Recruitment.VerifyHome'}[image])
+  w.hit=Mock(side_effect=lambda name,image=None:name=={'map':'Daily.GuildBack','reward':'Daily.Reward','home':'Recruitment.VerifyHome'}.get(image))
   def step(name,click=False):
    if name=='Daily.GuildBack':
     backs[0]+=1;page[0]='reward' if backs[0]==1 else 'home'

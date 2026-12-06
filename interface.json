@@ -2,7 +2,7 @@
   "interface_version": 2,
   "name": "MaaMiXian",
   "label": "MaaMiXian · 五花米线",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icon": "./Assets/logo.png",
   "description": "MuMu平板模式；启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取、邮件、任务奖励、免费商店和行会签到。",
   "controller": [
@@ -27,7 +27,10 @@
       "name": "StartUp",
       "label": "启动游戏",
       "entry": "StartUp",
-      "description": "启动物华弥新，关闭公告并进入；等待签到奖励、点击空白后关闭签到，连续识别推广弹窗的关闭标记，确认主页。"
+      "description": "启动物华弥新，关闭公告并进入；等待签到奖励、点击空白后关闭签到，连续识别推广弹窗的关闭标记，确认主页。",
+      "option": [
+        "GameChannel"
+      ]
     },
     {
       "name": "GeneralTraining",
@@ -62,8 +65,11 @@
     {
       "name": "TaskRewards",
       "label": "领取任务奖励",
-      "description": "分别检查日常和周常，仅在底部出现全部领取时点击，缺失则超时跳过该页。",
-      "entry": "TaskRewards"
+      "description": "领取日常和周常任务奖励，可选领取游历的任务与奖励。只点击全部领取。",
+      "entry": "TaskRewards",
+      "option": [
+        "ClaimTravel"
+      ]
     },
     {
       "name": "FreeShop",
@@ -1002,6 +1008,64 @@
             "BalancedFarm": {
               "attach": {
                 "balance_tier": "blue"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "GameChannel": {
+      "type": "select",
+      "label": "游戏渠道",
+      "default_case": "Official",
+      "cases": [
+        {
+          "name": "Official",
+          "label": "官服",
+          "pipeline_override": {
+            "StartUp": {
+              "custom_action_param": {
+                "game_channel": "official"
+              }
+            }
+          }
+        },
+        {
+          "name": "Bilibili",
+          "label": "B 服",
+          "pipeline_override": {
+            "StartUp": {
+              "custom_action_param": {
+                "game_channel": "bilibili"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ClaimTravel": {
+      "type": "switch",
+      "label": "领取游历奖励",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "TaskRewards": {
+              "custom_action_param": {
+                "claim_travel": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "TaskRewards": {
+              "custom_action_param": {
+                "claim_travel": false
               }
             }
           }
