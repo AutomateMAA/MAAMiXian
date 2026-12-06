@@ -30,13 +30,19 @@
       "description": "启动物华弥新，关闭公告并进入；等待签到奖励、点击空白后关闭签到，连续识别推广弹窗的关闭标记，确认主页。",
       "option": [
         "GameChannel"
+      ],
+      "group": [
+        "daily"
       ]
     },
     {
       "name": "GeneralTraining",
       "label": "通识演训（统一外勤）",
       "entry": "GeneralTraining",
-      "description": "已完成时先一键领取，再统一外勤；统一召回等未支持状态超时后返回主页并继续下一任务。"
+      "description": "已完成时先一键领取，再统一外勤；统一召回等未支持状态超时后返回主页并继续下一任务。",
+      "group": [
+        "daily"
+      ]
     },
     {
       "label": "器者征集",
@@ -45,6 +51,9 @@
       "entry": "Recruitment",
       "option": [
         "UseAcceleration"
+      ],
+      "group": [
+        "daily"
       ]
     },
     {
@@ -54,13 +63,19 @@
       "option": [
         "TeaCount"
       ],
-      "description": "默认使用第一种茶叶，按设置次数泡茶；优先邀请红心小于10的器者，对话优先红心选项，否则选最下方，完成后返回主页。"
+      "description": "默认使用第一种茶叶，按设置次数泡茶；优先邀请红心小于10的器者，对话优先红心选项，否则选最下方，完成后返回主页。",
+      "group": [
+        "daily"
+      ]
     },
     {
       "name": "Mail",
       "label": "领取邮件",
       "description": "全部领取邮件附件，关闭奖励后返回主页。",
-      "entry": "Mail"
+      "entry": "Mail",
+      "group": [
+        "daily"
+      ]
     },
     {
       "name": "TaskRewards",
@@ -69,19 +84,28 @@
       "entry": "TaskRewards",
       "option": [
         "ClaimTravel"
+      ],
+      "group": [
+        "daily"
       ]
     },
     {
       "name": "FreeShop",
       "label": "商店免费购物",
       "description": "礼包的循时补给中仅领取明确标价免费的商品；购买前再次核验弹窗免费价格，售罄跳过。",
-      "entry": "FreeShop"
+      "entry": "FreeShop",
+      "group": [
+        "daily"
+      ]
     },
     {
       "name": "Guild",
       "label": "行会签到",
       "description": "进入行会等待自动签到奖励，关闭奖励后点击左上角返回。",
-      "entry": "Guild"
+      "entry": "Guild",
+      "group": [
+        "daily"
+      ]
     },
     {
       "name": "CompanyCollect",
@@ -92,7 +116,10 @@
         "CollectAffinity",
         "UseMachine"
       ],
-      "description": "分别控制收取资源、获取感应和博行易物机；关闭奖励弹窗后返回主页，易物机投币一次。"
+      "description": "分别控制收取资源、获取感应和博行易物机；关闭奖励弹窗后返回主页，易物机投币一次。",
+      "group": [
+        "daily"
+      ]
     },
     {
       "name": "StaminaFarm",
@@ -104,7 +131,10 @@
         "FarmReserve",
         "FarmAdjustAffinity"
       ],
-      "description": "九种材料关速通，指定总次数或刷到当前体力不足；支持保留体力和好感满时一键调整。"
+      "description": "九种材料关速通，指定总次数或刷到当前体力不足；支持保留体力和好感满时一键调整。",
+      "group": [
+        "daily"
+      ]
     },
     {
       "name": "BalancedFarm",
@@ -116,13 +146,28 @@
         "BalanceCount",
         "BalanceReserve",
         "BalanceAdjustAffinity"
+      ],
+      "group": [
+        "daily"
       ]
     },
     {
       "name": "ShutDown",
       "label": "关闭游戏",
       "entry": "ShutDown",
-      "description": "通过MaaFramework结束物华弥新应用进程，建议放在日常队列最后。"
+      "description": "通过MaaFramework结束物华弥新应用进程，建议放在日常队列最后。",
+      "group": [
+        "daily"
+      ]
+    },
+    {
+      "name": "EventReclaim",
+      "entry": "EventReclaim",
+      "label": "山河有灵 · 垦荒拓野",
+      "group": [
+        "minigames"
+      ],
+      "description": "活动期间使用现有体力，开局后提前结算刷次数。结束后返回活动页。"
     }
   ],
   "agent": {
@@ -1072,5 +1117,15 @@
         }
       ]
     }
-  }
+  },
+  "group": [
+    {
+      "name": "daily",
+      "label": "日常功能"
+    },
+    {
+      "name": "minigames",
+      "label": "各种小游戏"
+    }
+  ]
 }
