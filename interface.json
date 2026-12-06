@@ -1,0 +1,1012 @@
+{
+  "interface_version": 2,
+  "name": "MaaMiXian",
+  "label": "MaaMiXian · 五花米线",
+  "version": "1.0.0",
+  "icon": "./Assets/logo.png",
+  "description": "MuMu平板模式；启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取、邮件、任务奖励、免费商店和行会签到。",
+  "controller": [
+    {
+      "name": "MuMu",
+      "label": "MuMu 安卓模拟器",
+      "type": "Adb",
+      "display_short_side": 720
+    }
+  ],
+  "resource": [
+    {
+      "name": "Official",
+      "label": "物华弥新",
+      "path": [
+        "./resource"
+      ]
+    }
+  ],
+  "task": [
+    {
+      "name": "StartUp",
+      "label": "启动游戏",
+      "entry": "StartUp",
+      "description": "启动物华弥新，关闭公告并进入；等待签到奖励、点击空白后关闭签到，连续识别推广弹窗的关闭标记，确认主页。"
+    },
+    {
+      "name": "GeneralTraining",
+      "label": "通识演训（统一外勤）",
+      "entry": "GeneralTraining",
+      "description": "已完成时先一键领取，再统一外勤；统一召回等未支持状态超时后返回主页并继续下一任务。"
+    },
+    {
+      "label": "器者征集",
+      "description": "领取结果并重新征集，支持一键加速循环和不足4次的余数批次。默认不消耗加速道具。",
+      "name": "Recruitment",
+      "entry": "Recruitment",
+      "option": [
+        "UseAcceleration"
+      ]
+    },
+    {
+      "name": "Tea",
+      "label": "饮茶",
+      "entry": "Tea",
+      "option": [
+        "TeaCount"
+      ],
+      "description": "默认使用第一种茶叶，按设置次数泡茶；优先邀请红心小于10的器者，对话优先红心选项，否则选最下方，完成后返回主页。"
+    },
+    {
+      "name": "Mail",
+      "label": "领取邮件",
+      "description": "全部领取邮件附件，关闭奖励后返回主页。",
+      "entry": "Mail"
+    },
+    {
+      "name": "TaskRewards",
+      "label": "领取任务奖励",
+      "description": "分别检查日常和周常，仅在底部出现全部领取时点击，缺失则超时跳过该页。",
+      "entry": "TaskRewards"
+    },
+    {
+      "name": "FreeShop",
+      "label": "商店免费购物",
+      "description": "礼包的循时补给中仅领取明确标价免费的商品；购买前再次核验弹窗免费价格，售罄跳过。",
+      "entry": "FreeShop"
+    },
+    {
+      "name": "Guild",
+      "label": "行会签到",
+      "description": "进入行会等待自动签到奖励，关闭奖励后点击左上角返回。",
+      "entry": "Guild"
+    },
+    {
+      "name": "CompanyCollect",
+      "label": "派遣公司收取",
+      "entry": "CompanyCollect",
+      "option": [
+        "CollectResources",
+        "CollectAffinity",
+        "UseMachine"
+      ],
+      "description": "分别控制收取资源、获取感应和博行易物机；关闭奖励弹窗后返回主页，易物机投币一次。"
+    },
+    {
+      "name": "StaminaFarm",
+      "label": "体力刷取（基础训练）",
+      "entry": "StaminaFarm",
+      "option": [
+        "FarmMaterial",
+        "FarmCount",
+        "FarmReserve",
+        "FarmAdjustAffinity"
+      ],
+      "description": "九种材料关速通，指定总次数或刷到当前体力不足；支持保留体力和好感满时一键调整。"
+    },
+    {
+      "name": "BalancedFarm",
+      "label": "智能均衡刷材料（活动）",
+      "entry": "BalancedFarm",
+      "description": "任务开始扫描一次库存，选择最少材料的活动关卡，刷到设定次数或体力不足后返回主页。",
+      "option": [
+        "BalanceTier",
+        "BalanceCount",
+        "BalanceReserve",
+        "BalanceAdjustAffinity"
+      ]
+    },
+    {
+      "name": "ShutDown",
+      "label": "关闭游戏",
+      "entry": "ShutDown",
+      "description": "通过MaaFramework结束物华弥新应用进程，建议放在日常队列最后。"
+    }
+  ],
+  "agent": {
+    "child_exec": "python/python.exe",
+    "child_args": [
+      "-u",
+      "agent/main.py"
+    ]
+  },
+  "option": {
+    "UseAcceleration": {
+      "cases": [
+        {
+          "pipeline_override": {
+            "Recruitment": {
+              "attach": {
+                "speedup": false
+              }
+            }
+          },
+          "label": "否",
+          "name": "No"
+        },
+        {
+          "option": [
+            "AccelerationPreset"
+          ],
+          "pipeline_override": {
+            "Recruitment": {
+              "attach": {
+                "speedup": true
+              }
+            }
+          },
+          "label": "是",
+          "name": "Yes"
+        }
+      ],
+      "label": "是否使用一键加速",
+      "default_case": "No",
+      "type": "switch",
+      "description": "默认关闭。开启后读取道具库存，循环加速、确认结果、重新征集。"
+    },
+    "AccelerationPreset": {
+      "description": "选择预设次数，或选择自定义后在输入框填写；0表示直到道具不足。",
+      "cases": [
+        {
+          "pipeline_override": {
+            "Recruitment": {
+              "attach": {
+                "speedup_rounds": 0
+              }
+            }
+          },
+          "name": "Count0",
+          "label": "0（直到道具不足）"
+        },
+        {
+          "pipeline_override": {
+            "Recruitment": {
+              "attach": {
+                "speedup_rounds": 1
+              }
+            }
+          },
+          "name": "Count1",
+          "label": "1 轮"
+        },
+        {
+          "pipeline_override": {
+            "Recruitment": {
+              "attach": {
+                "speedup_rounds": 5
+              }
+            }
+          },
+          "name": "Count5",
+          "label": "5 轮"
+        },
+        {
+          "pipeline_override": {
+            "Recruitment": {
+              "attach": {
+                "speedup_rounds": 10
+              }
+            }
+          },
+          "name": "Count10",
+          "label": "10 轮"
+        },
+        {
+          "pipeline_override": {
+            "Recruitment": {
+              "attach": {
+                "speedup_rounds": 0
+              }
+            }
+          },
+          "name": "Custom",
+          "label": "自定义",
+          "option": [
+            "AccelerationCustomRounds"
+          ]
+        }
+      ],
+      "default_case": "Count0",
+      "label": "加速次数",
+      "type": "select"
+    },
+    "AccelerationCustomRounds": {
+      "inputs": [
+        {
+          "verify": "^[0-9]{1,7}$",
+          "name": "rounds",
+          "default": "0",
+          "pipeline_type": "int",
+          "label": "次数（0为不限次数）"
+        }
+      ],
+      "pipeline_override": {
+        "Recruitment": {
+          "attach": {
+            "speedup_rounds": "{rounds}"
+          }
+        }
+      },
+      "label": "自定义加速次数",
+      "type": "input"
+    },
+    "TeaCount": {
+      "type": "select",
+      "label": "饮茶次数",
+      "default_case": "Count7",
+      "description": "1至7次，默认7；超过当天剩余次数或默认茶叶库存时，使用游戏允许的最大次数。",
+      "cases": [
+        {
+          "name": "Count1",
+          "label": "1 次",
+          "pipeline_override": {
+            "Tea": {
+              "attach": {
+                "tea_count": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "Count2",
+          "label": "2 次",
+          "pipeline_override": {
+            "Tea": {
+              "attach": {
+                "tea_count": 2
+              }
+            }
+          }
+        },
+        {
+          "name": "Count3",
+          "label": "3 次",
+          "pipeline_override": {
+            "Tea": {
+              "attach": {
+                "tea_count": 3
+              }
+            }
+          }
+        },
+        {
+          "name": "Count4",
+          "label": "4 次",
+          "pipeline_override": {
+            "Tea": {
+              "attach": {
+                "tea_count": 4
+              }
+            }
+          }
+        },
+        {
+          "name": "Count5",
+          "label": "5 次",
+          "pipeline_override": {
+            "Tea": {
+              "attach": {
+                "tea_count": 5
+              }
+            }
+          }
+        },
+        {
+          "name": "Count6",
+          "label": "6 次",
+          "pipeline_override": {
+            "Tea": {
+              "attach": {
+                "tea_count": 6
+              }
+            }
+          }
+        },
+        {
+          "name": "Count7",
+          "label": "7 次",
+          "pipeline_override": {
+            "Tea": {
+              "attach": {
+                "tea_count": 7
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CollectResources": {
+      "type": "switch",
+      "label": "收取资源",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "否",
+          "pipeline_override": {
+            "CompanyCollect": {
+              "attach": {
+                "collect_resources": false
+              }
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "是",
+          "pipeline_override": {
+            "CompanyCollect": {
+              "attach": {
+                "collect_resources": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "CollectAffinity": {
+      "type": "switch",
+      "label": "获取感应",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "否",
+          "pipeline_override": {
+            "CompanyCollect": {
+              "attach": {
+                "collect_affinity": false
+              }
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "是",
+          "pipeline_override": {
+            "CompanyCollect": {
+              "attach": {
+                "collect_affinity": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "UseMachine": {
+      "type": "switch",
+      "label": "博行易物机",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "No",
+          "label": "否",
+          "pipeline_override": {
+            "CompanyCollect": {
+              "attach": {
+                "use_machine": false
+              }
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "是",
+          "pipeline_override": {
+            "CompanyCollect": {
+              "attach": {
+                "use_machine": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FarmMaterial": {
+      "type": "select",
+      "label": "刷取材料",
+      "default_case": "coin",
+      "cases": [
+        {
+          "name": "coin",
+          "label": "培养 · 冬谷币",
+          "option": [
+            "FarmStage5"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "coin"
+              }
+            }
+          }
+        },
+        {
+          "name": "gear",
+          "label": "培养 · 装备",
+          "option": [
+            "FarmStage5"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "gear"
+              }
+            }
+          }
+        },
+        {
+          "name": "book",
+          "label": "培养 · 教材",
+          "option": [
+            "FarmStage5"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "book"
+              }
+            }
+          }
+        },
+        {
+          "name": "field",
+          "label": "培养 · 场域",
+          "option": [
+            "FarmStage4"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "field"
+              }
+            }
+          }
+        },
+        {
+          "name": "guard",
+          "label": "考核 · 宿卫",
+          "option": [
+            "FarmStage5"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "guard"
+              }
+            }
+          }
+        },
+        {
+          "name": "mage",
+          "label": "考核 · 构术",
+          "option": [
+            "FarmStage5"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "mage"
+              }
+            }
+          }
+        },
+        {
+          "name": "ranged",
+          "label": "考核 · 远击",
+          "option": [
+            "FarmStage5"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "ranged"
+              }
+            }
+          }
+        },
+        {
+          "name": "light",
+          "label": "考核 · 轻锐",
+          "option": [
+            "FarmStage5"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "light"
+              }
+            }
+          }
+        },
+        {
+          "name": "strategy",
+          "label": "考核 · 战略",
+          "option": [
+            "FarmStage5"
+          ],
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "material": "strategy"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FarmStage4": {
+      "type": "select",
+      "label": "关卡难度",
+      "default_case": "highest",
+      "cases": [
+        {
+          "name": "highest",
+          "label": "最高档（卯）",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "highest"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade0",
+          "label": "01 · 子",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "子"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade1",
+          "label": "02 · 丑",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "丑"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade2",
+          "label": "03 · 寅",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "寅"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade3",
+          "label": "04 · 卯",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "卯"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FarmStage5": {
+      "type": "select",
+      "label": "关卡难度",
+      "default_case": "highest",
+      "cases": [
+        {
+          "name": "highest",
+          "label": "最高档（辰）",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "highest"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade0",
+          "label": "01 · 子",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "子"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade1",
+          "label": "02 · 丑",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "丑"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade2",
+          "label": "03 · 寅",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "寅"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade3",
+          "label": "04 · 卯",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "卯"
+              }
+            }
+          }
+        },
+        {
+          "name": "Grade4",
+          "label": "05 · 辰",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_grade": "辰"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "FarmCount": {
+      "type": "select",
+      "label": "刷取次数",
+      "description": "总次数按结算完成累计；0表示刷到体力不足或达到保留体力。",
+      "default_case": "Count0",
+      "cases": [
+        {
+          "name": "Count0",
+          "label": "0 · 刷到体力不足",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_count": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "Count1",
+          "label": "1 次",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_count": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "Count3",
+          "label": "3 次",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_count": 3
+              }
+            }
+          }
+        },
+        {
+          "name": "Count5",
+          "label": "5 次",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_count": 5
+              }
+            }
+          }
+        },
+        {
+          "name": "Count10",
+          "label": "10 次",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "farm_count": 10
+              }
+            }
+          }
+        },
+        {
+          "name": "Custom",
+          "label": "自定义",
+          "option": [
+            "FarmCustomCount"
+          ],
+          "pipeline_override": {}
+        }
+      ]
+    },
+    "FarmCustomCount": {
+      "type": "input",
+      "label": "自定义次数",
+      "inputs": [
+        {
+          "name": "count",
+          "label": "次数（0为体力用尽）",
+          "default": "0",
+          "pipeline_type": "int",
+          "verify": "^[0-9]{1,6}$"
+        }
+      ],
+      "pipeline_override": {
+        "StaminaFarm": {
+          "attach": {
+            "farm_count": "{count}"
+          }
+        }
+      }
+    },
+    "FarmReserve": {
+      "type": "input",
+      "label": "保留体力",
+      "inputs": [
+        {
+          "name": "reserve",
+          "label": "至少保留",
+          "default": "0",
+          "pipeline_type": "int",
+          "verify": "^[0-9]{1,4}$"
+        }
+      ],
+      "pipeline_override": {
+        "StaminaFarm": {
+          "attach": {
+            "stamina_reserve": "{reserve}"
+          }
+        }
+      }
+    },
+    "FarmAdjustAffinity": {
+      "type": "switch",
+      "label": "好感满时自动调整",
+      "default_case": "Yes",
+      "description": "取消提示后调整→一键调整→确定，再确认速通；调整后仍提示好感满则继续速通。",
+      "cases": [
+        {
+          "name": "No",
+          "label": "否",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "adjust_affinity": false
+              }
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "是",
+          "pipeline_override": {
+            "StaminaFarm": {
+              "attach": {
+                "adjust_affinity": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BalanceCount": {
+      "type": "select",
+      "label": "刷取次数",
+      "description": "总次数按结算完成累计；0表示刷到体力不足或达到保留体力。",
+      "default_case": "Count0",
+      "cases": [
+        {
+          "name": "Count0",
+          "label": "0 · 刷到体力不足",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "farm_count": 0
+              }
+            }
+          }
+        },
+        {
+          "name": "Count1",
+          "label": "1 次",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "farm_count": 1
+              }
+            }
+          }
+        },
+        {
+          "name": "Count3",
+          "label": "3 次",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "farm_count": 3
+              }
+            }
+          }
+        },
+        {
+          "name": "Count5",
+          "label": "5 次",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "farm_count": 5
+              }
+            }
+          }
+        },
+        {
+          "name": "Count10",
+          "label": "10 次",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "farm_count": 10
+              }
+            }
+          }
+        },
+        {
+          "name": "Custom",
+          "label": "自定义",
+          "option": [
+            "BalanceCustomCount"
+          ],
+          "pipeline_override": {}
+        }
+      ]
+    },
+    "BalanceReserve": {
+      "type": "input",
+      "label": "保留体力",
+      "inputs": [
+        {
+          "name": "reserve",
+          "label": "至少保留",
+          "default": "0",
+          "pipeline_type": "int",
+          "verify": "^[0-9]{1,4}$"
+        }
+      ],
+      "pipeline_override": {
+        "BalancedFarm": {
+          "attach": {
+            "stamina_reserve": "{reserve}"
+          }
+        }
+      }
+    },
+    "BalanceAdjustAffinity": {
+      "type": "switch",
+      "label": "好感满时自动调整",
+      "default_case": "Yes",
+      "description": "取消提示后调整→一键调整→确定，再确认速通；调整后仍提示好感满则继续速通。",
+      "cases": [
+        {
+          "name": "No",
+          "label": "否",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "adjust_affinity": false
+              }
+            }
+          }
+        },
+        {
+          "name": "Yes",
+          "label": "是",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "adjust_affinity": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "BalanceCustomCount": {
+      "type": "input",
+      "label": "自定义次数",
+      "inputs": [
+        {
+          "name": "count",
+          "label": "次数（0为体力用尽）",
+          "default": "0",
+          "pipeline_type": "int",
+          "verify": "^[0-9]{1,6}$"
+        }
+      ],
+      "pipeline_override": {
+        "BalancedFarm": {
+          "attach": {
+            "farm_count": "{count}"
+          }
+        }
+      }
+    },
+    "BalanceTier": {
+      "type": "select",
+      "label": "均衡材料范围",
+      "default_case": "all",
+      "cases": [
+        {
+          "name": "all",
+          "label": "全部12种",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "balance_tier": "all"
+              }
+            }
+          }
+        },
+        {
+          "name": "gold",
+          "label": "金材料",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "balance_tier": "gold"
+              }
+            }
+          }
+        },
+        {
+          "name": "blue",
+          "label": "蓝材料",
+          "pipeline_override": {
+            "BalancedFarm": {
+              "attach": {
+                "balance_tier": "blue"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

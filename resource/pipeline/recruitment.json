@@ -1,0 +1,594 @@
+{
+  "Recruitment": {
+    "custom_action_param": {},
+    "next": [],
+    "custom_action": "MaaMiXianWorkflow",
+    "action": "Custom",
+    "recognition": "DirectHit",
+    "attach": {
+      "speedup": false,
+      "speedup_rounds": 0,
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    }
+  },
+  "Recruitment.Open": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/entry.png",
+    "roi": [
+      905,
+      540,
+      170,
+      55
+    ],
+    "threshold": 0.88,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.Collect",
+      "Recruitment.Start",
+      "Recruitment.Running"
+    ]
+  },
+  "Recruitment.Collect": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/ready.png",
+    "roi": [
+      355,
+      495,
+      200,
+      70
+    ],
+    "threshold": 0.88,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.Skip",
+      "Recruitment.CloseResult"
+    ],
+    "target": [
+      1080,
+      630,
+      40,
+      20
+    ]
+  },
+  "Recruitment.Skip": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/skip.png",
+    "roi": [
+      1160,
+      15,
+      80,
+      70
+    ],
+    "threshold": 0.88,
+    "action": "Click",
+    "pre_delay": 80,
+    "post_delay": 100,
+    "rate_limit": 100,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.CloseResult"
+    ]
+  },
+  "Recruitment.CloseResult": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/result_confirm.png",
+    "roi": [
+      520,
+      585,
+      255,
+      80
+    ],
+    "threshold": 0.88,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.DismissReward",
+      "Recruitment.Start",
+      "Recruitment.CloseResult"
+    ],
+    "target": [
+      638,
+      620,
+      12,
+      8
+    ],
+    "pre_wait_freezes": {
+      "method": 5,
+      "rate_limit": 100,
+      "threshold": 0.99,
+      "timeout": 5000,
+      "target": [
+        532,
+        599,
+        228,
+        51
+      ],
+      "time": 500
+    },
+    "max_hit": 3
+  },
+  "Recruitment.Start": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/start.png",
+    "roi": [
+      1000,
+      615,
+      235,
+      70
+    ],
+    "threshold": 0.88,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.ConfirmFour",
+      "Recruitment.SetFour"
+    ]
+  },
+  "Recruitment.SetFour": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/count_one.png",
+    "roi": [
+      615,
+      325,
+      50,
+      50
+    ],
+    "threshold": 0.9,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.ConfirmFour"
+    ],
+    "target": [
+      765,
+      347,
+      6,
+      6
+    ],
+    "repeat": 3,
+    "repeat_delay": 120
+  },
+  "Recruitment.ConfirmFour": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/count_four.png",
+    "roi": [
+      615,
+      325,
+      50,
+      50
+    ],
+    "threshold": 0.9,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.Running"
+    ],
+    "target": [
+      750,
+      435,
+      35,
+      12
+    ]
+  },
+  "Recruitment.Running": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/running.png",
+    "roi": [
+      395,
+      225,
+      110,
+      225
+    ],
+    "threshold": 0.88,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.Home"
+    ]
+  },
+  "Recruitment.Home": {
+    "recognition": "TemplateMatch",
+    "template": "general_training/home.png",
+    "roi": [
+      205,
+      5,
+      60,
+      55
+    ],
+    "threshold": 0.88,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "Recruitment.VerifyHome"
+    ]
+  },
+  "Recruitment.VerifyHome": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/entry.png",
+    "roi": [
+      905,
+      540,
+      170,
+      55
+    ],
+    "threshold": 0.88,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Recruitment.DismissReward": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/reward_dismiss.png",
+    "roi": [
+      1150,
+      260,
+      65,
+      200
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "target": [
+      770,
+      665,
+      35,
+      20
+    ],
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "max_hit": 3,
+    "next": [
+      "Recruitment.DismissReward",
+      "Recruitment.Start"
+    ]
+  },
+  "Recruitment.ResumeCount": {
+    "recognition": "TemplateMatch",
+    "template": "recruitment/count_dialog.png",
+    "roi": [
+      530,
+      225,
+      220,
+      60
+    ],
+    "threshold": 0.88,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "rate_limit": 250,
+    "next": [
+      "Recruitment.ConfirmFour",
+      "Recruitment.SetFour"
+    ],
+    "pre_delay": 200,
+    "post_delay": 500
+  },
+  "Agent.Wait": {
+    "action": "DoNothing",
+    "recognition": "DirectHit",
+    "pre_delay": 200,
+    "rate_limit": 250,
+    "post_delay": 500,
+    "timeout": 5000,
+    "next": []
+  },
+  "Recruitment.Plus": {
+    "action": "Click",
+    "recognition": "TemplateMatch",
+    "template": "recruitment/count_dialog.png",
+    "pre_delay": 200,
+    "target": [
+      765,
+      347,
+      6,
+      6
+    ],
+    "post_delay": 500,
+    "roi": [
+      530,
+      225,
+      220,
+      60
+    ],
+    "threshold": 0.88,
+    "next": [],
+    "rate_limit": 250
+  },
+  "Recruitment.Minus": {
+    "action": "Click",
+    "recognition": "TemplateMatch",
+    "template": "recruitment/count_dialog.png",
+    "pre_delay": 200,
+    "target": [
+      510,
+      347,
+      6,
+      6
+    ],
+    "post_delay": 500,
+    "roi": [
+      530,
+      225,
+      220,
+      60
+    ],
+    "threshold": 0.88,
+    "next": [],
+    "rate_limit": 250
+  },
+  "Recruitment.ConfirmCount": {
+    "action": "Click",
+    "recognition": "TemplateMatch",
+    "template": "recruitment/count_dialog.png",
+    "pre_delay": 200,
+    "target": [
+      750,
+      435,
+      35,
+      12
+    ],
+    "post_delay": 500,
+    "roi": [
+      530,
+      225,
+      220,
+      60
+    ],
+    "threshold": 0.88,
+    "next": [],
+    "rate_limit": 250
+  },
+  "Recruitment.CancelCount": {
+    "action": "Click",
+    "recognition": "TemplateMatch",
+    "template": "recruitment/count_dialog.png",
+    "pre_delay": 200,
+    "target": [
+      500,
+      435,
+      25,
+      12
+    ],
+    "post_delay": 500,
+    "roi": [
+      530,
+      225,
+      220,
+      60
+    ],
+    "threshold": 0.88,
+    "next": [],
+    "rate_limit": 250
+  },
+  "Recruitment.AccelerateAll": {
+    "recognition": "TemplateMatch",
+    "next": [],
+    "pre_delay": 200,
+    "template": "recruitment/accelerate_all.png",
+    "action": "Click",
+    "rate_limit": 250,
+    "roi": [
+      820,
+      615,
+      180,
+      65
+    ],
+    "post_delay": 500,
+    "threshold": 0.88
+  },
+  "Recruitment.AccelerationDialog": {
+    "recognition": "TemplateMatch",
+    "next": [],
+    "pre_delay": 200,
+    "template": "recruitment/acceleration_dialog.png",
+    "action": "DoNothing",
+    "rate_limit": 250,
+    "roi": [
+      480,
+      330,
+      320,
+      55
+    ],
+    "post_delay": 500,
+    "threshold": 0.88
+  },
+  "Recruitment.ConfirmAcceleration": {
+    "recognition": "TemplateMatch",
+    "next": [],
+    "pre_delay": 200,
+    "template": "recruitment/acceleration_dialog.png",
+    "action": "Click",
+    "rate_limit": 250,
+    "roi": [
+      480,
+      330,
+      320,
+      55
+    ],
+    "post_delay": 500,
+    "target": [
+      755,
+      422,
+      28,
+      12
+    ],
+    "threshold": 0.88
+  },
+  "Recruitment.CancelAcceleration": {
+    "recognition": "TemplateMatch",
+    "next": [],
+    "pre_delay": 200,
+    "template": "recruitment/acceleration_dialog.png",
+    "action": "Click",
+    "rate_limit": 250,
+    "roi": [
+      480,
+      330,
+      320,
+      55
+    ],
+    "post_delay": 500,
+    "target": [
+      502,
+      422,
+      20,
+      12
+    ],
+    "threshold": 0.88
+  },
+  "Recruitment.ReadSelectedCount": {
+    "recognition": "OCR",
+    "next": [],
+    "pre_delay": 200,
+    "action": "DoNothing",
+    "only_rec": true,
+    "rate_limit": 250,
+    "roi": [
+      620,
+      331,
+      40,
+      38
+    ],
+    "post_delay": 500,
+    "expected": "^[0-9]+$",
+    "threshold": 0.65
+  },
+  "Recruitment.ReadAccelerationCost": {
+    "recognition": "OCR",
+    "next": [],
+    "pre_delay": 200,
+    "action": "DoNothing",
+    "only_rec": true,
+    "rate_limit": 250,
+    "roi": [
+      602,
+      278,
+      22,
+      30
+    ],
+    "post_delay": 500,
+    "expected": "^[0-9]+$",
+    "threshold": 0.65
+  },
+  "Recruitment.ReadTickets": {
+    "recognition": "OCR",
+    "next": [],
+    "pre_delay": 200,
+    "action": "DoNothing",
+    "only_rec": true,
+    "rate_limit": 250,
+    "roi": [
+      707,
+      17,
+      70,
+      25
+    ],
+    "post_delay": 500,
+    "expected": "^[0-9]+$",
+    "threshold": 0.65
+  },
+  "Recruitment.ReadAccelerators": {
+    "recognition": "OCR",
+    "next": [],
+    "pre_delay": 200,
+    "action": "DoNothing",
+    "only_rec": true,
+    "rate_limit": 250,
+    "roi": [
+      855,
+      17,
+      70,
+      25
+    ],
+    "post_delay": 500,
+    "expected": "^[0-9]+$",
+    "threshold": 0.65
+  },
+  "Recruitment.ReadRunningCount": {
+    "next": [],
+    "recognition": "OCR",
+    "threshold": 0.65,
+    "only_rec": true,
+    "roi": [
+      1180,
+      139,
+      27,
+      29
+    ],
+    "action": "DoNothing",
+    "expected": "^[0-4]$"
+  },
+  "Recruitment.ReadCompletedCount": {
+    "next": [],
+    "recognition": "OCR",
+    "threshold": 0.65,
+    "only_rec": true,
+    "roi": [
+      1180,
+      181,
+      27,
+      29
+    ],
+    "action": "DoNothing",
+    "expected": "^[0-4]$"
+  },
+  "Recruitment.QueueFull": {
+    "next": [],
+    "recognition": "OCR",
+    "threshold": 0.65,
+    "roi": [
+      540,
+      300,
+      210,
+      35
+    ],
+    "action": "DoNothing",
+    "expected": "征集队列已满"
+  },
+  "Recruitment.OpenQueue": {
+    "roi": [
+      1170,
+      315,
+      75,
+      90
+    ],
+    "recognition": "TemplateMatch",
+    "threshold": 0.88,
+    "template": "recruitment/open_queue.png",
+    "pre_delay": 200,
+    "post_delay": 500,
+    "action": "Click",
+    "next": []
+  }
+}

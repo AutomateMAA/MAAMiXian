@@ -1,0 +1,93 @@
+{
+  "source": [
+    "体力.mp4",
+    "好感已满.mp4",
+    "用户素材关截图"
+  ],
+  "normalized_size": [
+    1280,
+    720
+  ],
+  "assets": {
+    "start_training": [
+      "stamina-video",
+      3,
+      [
+        147,
+        526,
+        93,
+        133
+      ]
+    ],
+    "training_selected": [
+      "stamina-shots",
+      "coin",
+      [
+        65,
+        91,
+        91,
+        37
+      ]
+    ],
+    "assessment_selected": [
+      "stamina-shots",
+      "guard",
+      [
+        65,
+        163,
+        91,
+        38
+      ]
+    ],
+    "count_ready": [
+      "stamina-video",
+      13,
+      [
+        288,
+        137,
+        261,
+        61
+      ]
+    ],
+    "confirm": [
+      "stamina-video",
+      13,
+      [
+        839,
+        408,
+        34,
+        27
+      ]
+    ],
+    "cancel": [
+      "stamina-video",
+      13,
+      [
+        587,
+        399,
+        145,
+        44
+      ]
+    ],
+    "minus": [
+      "stamina-video",
+      13,
+      [
+        585,
+        321,
+        45,
+        42
+      ]
+    ],
+    "plus": [
+      "stamina-video",
+      13,
+      [
+        846,
+        321,
+        44,
+        42
+      ]
+    ]
+  }
+}

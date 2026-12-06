@@ -1,0 +1,19 @@
+# Local clients, emulator configuration, logs and screenshots
+debug/
+logs/
+/config/
+/dist/
+/.agent-python/
+/python/
+/runtimes/
+*.pyc
+/resource/model/ocr/*.onnx
+/resource/model/ocr/keys.txt
+cache/
+.venv/
+__pycache__/
+*.log
+*.zip
+*.exe
+*.dll
+.DS_Store

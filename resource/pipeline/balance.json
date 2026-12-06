@@ -1,0 +1,389 @@
+{
+  "Balance.Item.mineral": {
+    "recognition": "TemplateMatch",
+    "template": "balance/mineral.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.brown": {
+    "recognition": "TemplateMatch",
+    "template": "balance/brown.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.seaweed": {
+    "recognition": "TemplateMatch",
+    "template": "balance/seaweed.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.clay": {
+    "recognition": "TemplateMatch",
+    "template": "balance/clay.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.wax": {
+    "recognition": "TemplateMatch",
+    "template": "balance/wax.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.gem": {
+    "recognition": "TemplateMatch",
+    "template": "balance/gem.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.lacquer": {
+    "recognition": "TemplateMatch",
+    "template": "balance/lacquer.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.purple": {
+    "recognition": "TemplateMatch",
+    "template": "balance/purple.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.bone": {
+    "recognition": "TemplateMatch",
+    "template": "balance/bone.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.silicone": {
+    "recognition": "TemplateMatch",
+    "template": "balance/silicone.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.nitride": {
+    "recognition": "TemplateMatch",
+    "template": "balance/nitride.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Item.silk": {
+    "recognition": "TemplateMatch",
+    "template": "balance/silk.png",
+    "roi": [
+      340,
+      110,
+      900,
+      560
+    ],
+    "threshold": 0.87,
+    "order_by": "Score",
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Count": {
+    "recognition": "OCR",
+    "expected": "^-?[0-9]+$",
+    "roi": [
+      0,
+      0,
+      60,
+      26
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Depot": {
+    "recognition": "OCR",
+    "expected": "^物资库$",
+    "roi": [
+      990,
+      640,
+      130,
+      55
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Resources": {
+    "recognition": "OCR",
+    "expected": "^资源$",
+    "roi": [
+      100,
+      222,
+      100,
+      55
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.DepotReady": {
+    "recognition": "OCR",
+    "expected": "^物资库$",
+    "roi": [
+      65,
+      10,
+      120,
+      45
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.EventReady": {
+    "recognition": "OCR",
+    "expected": "^无渡风花$",
+    "roi": [
+      65,
+      10,
+      140,
+      45
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.MapReady": {
+    "recognition": "OCR",
+    "expected": "^落羽为刃$",
+    "roi": [
+      55,
+      8,
+      150,
+      45
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Stage": {
+    "recognition": "OCR",
+    "expected": "狩猎\\s*[·.：:]?\\s*0?5(?:$|\\s)",
+    "roi": [
+      50,
+      75,
+      1210,
+      430
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.MapBack": {
+    "recognition": "OCR",
+    "expected": "^战前准备$",
+    "roi": [
+      65,
+      8,
+      140,
+      45
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      40,
+      22,
+      15,
+      15
+    ]
+  },
+  "Balance.Event": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "balance/event_logo.png",
+      "balance/Event.png"
+    ],
+    "roi": [
+      0,
+      70,
+      270,
+      120
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.Battle": {
+    "recognition": "TemplateMatch",
+    "template": "balance/Battle.png",
+    "roi": [
+      1000,
+      400,
+      260,
+      140
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.HuntSelected": {
+    "recognition": "TemplateMatch",
+    "template": "balance/HuntSelected.png",
+    "roi": [
+      235,
+      465,
+      200,
+      65
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "BalancedFarm": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "attach": {
+      "step_timeout_ms": 5000,
+      "click_delay_ms": 500,
+      "farm_count": 0,
+      "stamina_reserve": 0,
+      "adjust_affinity": true,
+      "balance_tier": "all"
+    },
+    "next": [],
+    "custom_action_param": {}
+  },
+  "Balance.DepotHome": {
+    "recognition": "OCR",
+    "expected": "^物资库$",
+    "roi": [
+      65,
+      10,
+      120,
+      45
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      229,
+      24,
+      16,
+      16
+    ]
+  }
+}

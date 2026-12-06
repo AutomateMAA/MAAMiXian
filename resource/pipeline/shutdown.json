@@ -1,0 +1,9 @@
+{
+  "ShutDown": {
+    "recognition": "DirectHit",
+    "action": "StopApp",
+    "package": "com.cipaishe.laigu",
+    "timeout": 5000,
+    "next": []
+  }
+}

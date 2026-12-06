@@ -1,0 +1,162 @@
+{
+  "StartUp": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "click_delay_ms": 700,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    },
+    "next": []
+  },
+  "Startup.Launch": {
+    "recognition": "DirectHit",
+    "action": "StartApp",
+    "package": "com.cipaishe.laigu",
+    "timeout": 5000,
+    "next": []
+  },
+  "Startup.NoticeReady": {
+    "recognition": "OCR",
+    "expected": "^系统公告$",
+    "roi": [
+      760,
+      60,
+      240,
+      85
+    ],
+    "only_rec": false,
+    "threshold": 0.7,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 700,
+    "timeout": 5000,
+    "next": []
+  },
+  "Startup.NoticeClose": {
+    "recognition": "TemplateMatch",
+    "template": "startup/notice_close.png",
+    "roi": [
+      1135,
+      60,
+      75,
+      75
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 700,
+    "pre_wait_freezes": {
+      "time": 500,
+      "timeout": 5000,
+      "target": [
+        1135,
+        60,
+        75,
+        75
+      ]
+    },
+    "timeout": 5000,
+    "next": []
+  },
+  "Startup.Enter": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "startup/enter_text.png",
+      "startup/enter_1115.png"
+    ],
+    "roi": [
+      440,
+      550,
+      400,
+      80
+    ],
+    "threshold": 0.8,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 700,
+    "timeout": 5000,
+    "next": [],
+    "green_mask": true,
+    "target": [
+      1050,
+      340,
+      40,
+      30
+    ]
+  },
+  "Startup.SignInReady": {
+    "recognition": "OCR",
+    "expected": "^累计登录$",
+    "roi": [
+      471,
+      99,
+      124,
+      48
+    ],
+    "only_rec": false,
+    "threshold": 0.7,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 700,
+    "timeout": 5000,
+    "next": []
+  },
+  "Startup.SignInClose": {
+    "recognition": "TemplateMatch",
+    "template": "startup/signin_close.png",
+    "roi": [
+      1150,
+      60,
+      100,
+      90
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 700,
+    "pre_wait_freezes": {
+      "time": 500,
+      "timeout": 5000,
+      "target": [
+        1150,
+        60,
+        100,
+        90
+      ]
+    },
+    "timeout": 5000,
+    "next": []
+  },
+  "Startup.PromoClose": {
+    "recognition": "TemplateMatch",
+    "template": [
+      "startup/promo_close.png",
+      "startup/promo_close_cursor.png"
+    ],
+    "roi": [
+      1100,
+      65,
+      100,
+      95
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 700,
+    "pre_wait_freezes": {
+      "time": 300,
+      "timeout": 3000,
+      "target": [
+        1125,
+        87,
+        47,
+        50
+      ]
+    },
+    "timeout": 5000,
+    "next": []
+  }
+}

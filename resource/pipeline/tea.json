@@ -1,0 +1,390 @@
+{
+  "Tea": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "tea_count": 7,
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    },
+    "next": []
+  },
+  "Tea.Company": {
+    "recognition": "TemplateMatch",
+    "template": "tea/company.png",
+    "roi": [
+      1080,
+      420,
+      180,
+      80
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      1130,
+      480,
+      50,
+      35
+    ]
+  },
+  "Tea.OpenRoom": {
+    "recognition": "TemplateMatch",
+    "template": "tea/room.png",
+    "roi": [
+      950,
+      370,
+      190,
+      210
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.OpenTea": {
+    "recognition": "TemplateMatch",
+    "template": "tea/tea.png",
+    "roi": [
+      600,
+      185,
+      145,
+      135
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.Selector": {
+    "recognition": "TemplateMatch",
+    "template": "tea/quantity_controls.png",
+    "roi": [
+      148,
+      600,
+      50,
+      50
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.Maximum": {
+    "recognition": "TemplateMatch",
+    "roi": [
+      345,
+      600,
+      50,
+      55
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "template": [
+      "tea/maximum.png",
+      "tea/maximum_clean.png"
+    ]
+  },
+  "Tea.Minus": {
+    "recognition": "TemplateMatch",
+    "template": "tea/minus.png",
+    "roi": [
+      185,
+      600,
+      55,
+      55
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.ConfirmTea": {
+    "recognition": "OCR",
+    "roi": [
+      241,
+      651,
+      65,
+      36
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      235,
+      660,
+      55,
+      15
+    ],
+    "expected": "^确认$",
+    "only_rec": true
+  },
+  "Tea.ConfirmResult": {
+    "recognition": "TemplateMatch",
+    "template": "tea/confirm_result.png",
+    "roi": [
+      650,
+      420,
+      270,
+      80
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      745,
+      449,
+      65,
+      12
+    ],
+    "pre_wait_freezes": {
+      "time": 500,
+      "timeout": 5000,
+      "target": [
+        670,
+        435,
+        220,
+        40
+      ]
+    }
+  },
+  "Tea.Invite": {
+    "recognition": "OCR",
+    "roi": [
+      1130,
+      610,
+      135,
+      65
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "expected": "^邀请$"
+  },
+  "Tea.Options": {
+    "recognition": "TemplateMatch",
+    "template": "tea/option.png",
+    "roi": [
+      860,
+      110,
+      100,
+      340
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.OptionHearts": {
+    "recognition": "TemplateMatch",
+    "template": "tea/heart.png",
+    "roi": [
+      1110,
+      90,
+      100,
+      340
+    ],
+    "threshold": 0.78,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.RoomReady": {
+    "recognition": "TemplateMatch",
+    "template": "tea/room_header.png",
+    "roi": [
+      65,
+      5,
+      90,
+      60
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.TalkReady": {
+    "recognition": "OCR",
+    "roi": [
+      61,
+      14,
+      69,
+      36
+    ],
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "expected": "^品茗$",
+    "only_rec": true
+  },
+  "Tea.SelectedCount": {
+    "recognition": "OCR",
+    "expected": "^[1-7]$",
+    "roi": [
+      251,
+      613,
+      45,
+      33
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.Exhausted": {
+    "recognition": "OCR",
+    "expected": "^7/?7$",
+    "roi": [
+      645,
+      168,
+      43,
+      25
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.ExhaustedToast": {
+    "recognition": "OCR",
+    "expected": "今日次数已用完",
+    "roi": [
+      430,
+      300,
+      430,
+      45
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.GuestNumbers": {
+    "recognition": "OCR",
+    "expected": "^(10|[0-9])$",
+    "roi": [
+      160,
+      145,
+      980,
+      320
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.GuestBubbles": {
+    "recognition": "TemplateMatch",
+    "template": "tea/guest_bubble_rim.png",
+    "roi": [
+      160,
+      145,
+      1100,
+      430
+    ],
+    "threshold": 0.8,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 650,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "green_mask": true
+  },
+  "Tea.OptionHeartsAlt": {
+    "recognition": "TemplateMatch",
+    "template": "tea/heart_alt.png",
+    "roi": [
+      1110,
+      90,
+      100,
+      340
+    ],
+    "threshold": 0.78,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Tea.FirstTea": {
+    "recognition": "TemplateMatch",
+    "template": "tea/first_card.png",
+    "roi": [
+      148,
+      388,
+      40,
+      40
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "target": [
+      250,
+      443,
+      40,
+      35
+    ],
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  }
+}

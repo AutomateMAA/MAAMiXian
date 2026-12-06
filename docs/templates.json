@@ -1,0 +1,106 @@
+[
+  {
+    "template": "general_training/training.png",
+    "attachment": 3,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      937,
+      263,
+      103,
+      47
+    ]
+  },
+  {
+    "template": "general_training/course.png",
+    "attachment": 1,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      454,
+      444,
+      125,
+      65
+    ]
+  },
+  {
+    "template": "general_training/dispatch_all.png",
+    "attachment": 4,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      108,
+      624,
+      137,
+      39
+    ]
+  },
+  {
+    "template": "general_training/confirm.png",
+    "attachment": 2,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      765,
+      550,
+      100,
+      41
+    ]
+  },
+  {
+    "template": "general_training/home.png",
+    "attachment": 4,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      222,
+      19,
+      31,
+      32
+    ]
+  },
+  {
+    "template": "general_training/reward_prompt.png",
+    "source": "运行失败截图2026.10.28-23.12.13.288_Agent.Wait.png",
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "roi": [
+      1168,
+      282,
+      23,
+      160
+    ]
+  }
+]

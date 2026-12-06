@@ -1,0 +1,229 @@
+{
+  "GeneralTraining": {
+    "custom_action_param": {},
+    "next": [],
+    "custom_action": "MaaMiXianWorkflow",
+    "action": "Custom",
+    "recognition": "DirectHit",
+    "attach": {
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    }
+  },
+  "GeneralTraining.OpenTraining": {
+    "recognition": "TemplateMatch",
+    "template": "general_training/training.png",
+    "roi": [
+      900,
+      235,
+      180,
+      115
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "post_delay": 500,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.OpenCourse"
+    ],
+    "pre_delay": 200,
+    "rate_limit": 250
+  },
+  "GeneralTraining.OpenCourse": {
+    "recognition": "TemplateMatch",
+    "template": "general_training/course.png",
+    "roi": [
+      440,
+      375,
+      160,
+      160
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "post_delay": 500,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.DispatchAll"
+    ],
+    "pre_delay": 200,
+    "rate_limit": 250
+  },
+  "GeneralTraining.DispatchAll": {
+    "recognition": "TemplateMatch",
+    "template": "general_training/dispatch_all.png",
+    "roi": [
+      0,
+      585,
+      290,
+      100
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "post_delay": 500,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.Confirm"
+    ],
+    "pre_delay": 200,
+    "rate_limit": 250
+  },
+  "GeneralTraining.Confirm": {
+    "recognition": "TemplateMatch",
+    "template": "general_training/confirm.png",
+    "roi": [
+      685,
+      525,
+      260,
+      90
+    ],
+    "threshold": 0.9,
+    "action": "Click",
+    "post_delay": 2000,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.ReturnHome"
+    ],
+    "pre_delay": 200,
+    "rate_limit": 250
+  },
+  "GeneralTraining.ReturnHome": {
+    "recognition": "TemplateMatch",
+    "template": "general_training/home.png",
+    "roi": [
+      205,
+      5,
+      60,
+      55
+    ],
+    "threshold": 0.9,
+    "action": "Click",
+    "post_delay": 500,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.VerifyHome"
+    ],
+    "pre_delay": 200,
+    "rate_limit": 250
+  },
+  "GeneralTraining.VerifyHome": {
+    "recognition": "TemplateMatch",
+    "template": "general_training/training.png",
+    "roi": [
+      900,
+      235,
+      180,
+      115
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "next": [],
+    "pre_delay": 200,
+    "post_delay": 500,
+    "rate_limit": 250
+  },
+  "GeneralTraining.CollectAll": {
+    "recognition": "OCR",
+    "expected": "一键领取",
+    "roi": [
+      108,
+      625,
+      145,
+      39
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 800,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.ConfirmCollection",
+      "GeneralTraining.DismissReward",
+      "GeneralTraining.DispatchAll"
+    ],
+    "only_rec": true
+  },
+  "GeneralTraining.DismissReward": {
+    "recognition": "TemplateMatch",
+    "roi": [
+      1150,
+      260,
+      65,
+      205
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "target": [
+      1200,
+      45,
+      30,
+      20
+    ],
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.DispatchAll"
+    ],
+    "template": "general_training/reward_prompt.png",
+    "pre_wait_freezes": {
+      "time": 500,
+      "timeout": 5000,
+      "target": [
+        1168,
+        282,
+        23,
+        160
+      ]
+    }
+  },
+  "GeneralTraining.ConfirmCollection": {
+    "recognition": "OCR",
+    "expected": "^领取$",
+    "roi": [
+      603,
+      552,
+      76,
+      38
+    ],
+    "only_rec": true,
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 800,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.DismissReward",
+      "GeneralTraining.DispatchAll"
+    ]
+  },
+  "GeneralTraining.ClearCollection": {
+    "recognition": "OCR",
+    "expected": "统一外勤",
+    "roi": [
+      85,
+      625,
+      165,
+      40
+    ],
+    "only_rec": true,
+    "threshold": 0.7,
+    "action": "Click",
+    "target": [
+      1200,
+      45,
+      30,
+      20
+    ],
+    "pre_delay": 300,
+    "post_delay": 700,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [
+      "GeneralTraining.DispatchAll"
+    ]
+  }
+}

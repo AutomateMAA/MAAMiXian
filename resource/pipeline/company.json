@@ -1,0 +1,250 @@
+{
+  "CompanyCollect": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0,
+      "collect_resources": true,
+      "collect_affinity": true,
+      "use_machine": true
+    },
+    "next": []
+  },
+  "Company.Ready": {
+    "recognition": "OCR",
+    "expected": "^派遣公司$",
+    "only_rec": true,
+    "roi": [
+      61,
+      13,
+      123,
+      36
+    ],
+    "threshold": 0.7,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Company.Back": {
+    "recognition": "OCR",
+    "expected": "^派遣公司$",
+    "only_rec": true,
+    "roi": [
+      61,
+      13,
+      123,
+      36
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      42,
+      23,
+      13,
+      13
+    ]
+  },
+  "Company.OfficeReady": {
+    "recognition": "OCR",
+    "expected": "^办公室$",
+    "only_rec": true,
+    "roi": [
+      61,
+      13,
+      95,
+      36
+    ],
+    "threshold": 0.7,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Company.OfficeBack": {
+    "recognition": "OCR",
+    "expected": "^办公室$",
+    "only_rec": true,
+    "roi": [
+      61,
+      13,
+      95,
+      36
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      42,
+      23,
+      13,
+      13
+    ]
+  },
+  "Company.Resources": {
+    "recognition": "OCR",
+    "expected": "^收取$",
+    "only_rec": true,
+    "roi": [
+      1143,
+      620,
+      70,
+      30
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Company.Affinity": {
+    "recognition": "OCR",
+    "expected": "^获取$",
+    "only_rec": true,
+    "roi": [
+      981,
+      620,
+      65,
+      32
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Company.Office": {
+    "recognition": "TemplateMatch",
+    "template": "company/office.png",
+    "roi": [
+      425,
+      120,
+      115,
+      135
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Company.Gift": {
+    "recognition": "TemplateMatch",
+    "template": "company/gift.png",
+    "roi": [
+      165,
+      40,
+      110,
+      110
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Company.Coin": {
+    "recognition": "TemplateMatch",
+    "template": "company/coin.png",
+    "roi": [
+      940,
+      340,
+      100,
+      95
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Company.MachineRemaining": {
+    "recognition": "OCR",
+    "expected": "^[0-9]+$",
+    "only_rec": true,
+    "roi": [
+      982,
+      550,
+      42,
+      34
+    ],
+    "threshold": 0.7,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Company.CloseMachine": {
+    "recognition": "TemplateMatch",
+    "template": "company/machine_header.png",
+    "roi": [
+      775,
+      84,
+      320,
+      105
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      1188,
+      77,
+      30,
+      20
+    ]
+  },
+  "Company.AffinityReward": {
+    "recognition": "TemplateMatch",
+    "template": "company/affinity_reward.png",
+    "roi": [
+      490,
+      60,
+      300,
+      90
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      1200,
+      55,
+      30,
+      20
+    ],
+    "pre_wait_freezes": {
+      "time": 500,
+      "timeout": 5000,
+      "target": [
+        490,
+        60,
+        300,
+        90
+      ]
+    }
+  }
+}

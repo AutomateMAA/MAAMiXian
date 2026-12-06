@@ -1,0 +1,49 @@
+{
+  "source": [
+    "启动游戏.mp4",
+    "签到截图",
+    "启动.mp4"
+  ],
+  "normalized_size": [
+    1280,
+    720
+  ],
+  "assets": {
+    "notice_close": [
+      "work/startup-video/27.png",
+      [
+        1158,
+        78,
+        36,
+        36
+      ]
+    ],
+    "signin_close": [
+      "签到截图",
+      [
+        1175,
+        76,
+        47,
+        49
+      ]
+    ],
+    "promo_close": [
+      "work/startup-full-video/22.png",
+      [
+        1125,
+        87,
+        47,
+        50
+      ]
+    ],
+    "promo_close_cursor": [
+      "work/startup-full-video/24.png",
+      [
+        1125,
+        87,
+        47,
+        50
+      ]
+    ]
+  }
+}

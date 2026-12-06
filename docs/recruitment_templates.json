@@ -1,0 +1,207 @@
+[
+  {
+    "template": "recruitment/entry.png",
+    "source_id": "71d80b7d-034c-4f40-8adc-169d2485e9ee",
+    "attachment": 9,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      932,
+      558,
+      114,
+      24
+    ]
+  },
+  {
+    "template": "recruitment/ready.png",
+    "source_id": "0bdd1777-6509-466f-963d-2fb01408c7df",
+    "attachment": 1,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      405,
+      519,
+      96,
+      25
+    ]
+  },
+  {
+    "template": "recruitment/skip.png",
+    "source_id": "1824a667-8ef1-4df4-a03a-456e3a71704f",
+    "attachment": 2,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      1180,
+      33,
+      38,
+      32
+    ]
+  },
+  {
+    "template": "recruitment/result_confirm.png",
+    "source_id": "186bfe93-6356-4171-9f64-72fd3a0ca7a4",
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      532,
+      599,
+      228,
+      51
+    ]
+  },
+  {
+    "template": "recruitment/start.png",
+    "source_id": "2b4938a3-bfe5-4687-af3e-dc6aebcac44a",
+    "attachment": 6,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      1060,
+      632,
+      116,
+      29
+    ]
+  },
+  {
+    "template": "recruitment/count_one.png",
+    "source_id": "9f43d403-fff9-4536-8fcc-942e0e31ef27",
+    "attachment": 4,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      623,
+      333,
+      34,
+      34
+    ]
+  },
+  {
+    "template": "recruitment/count_four.png",
+    "source_id": "9ced6613-0ef6-44cd-9fd1-13d020759112",
+    "attachment": 5,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      623,
+      333,
+      34,
+      34
+    ]
+  },
+  {
+    "template": "recruitment/running.png",
+    "source_id": "4f05b4a2-098b-4e87-8102-72cb9d7421fc",
+    "attachment": 7,
+    "original_size": [
+      1601,
+      900
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "crop": [
+      424,
+      248,
+      56,
+      173
+    ]
+  },
+  {
+    "original_size": [
+      1601,
+      900
+    ],
+    "crop": [
+      1167,
+      278,
+      28,
+      165
+    ],
+    "template": "recruitment/reward_dismiss.png",
+    "source_id": "2b76b480-8713-45ff-9006-29c8eed9e8c1",
+    "normalized_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "template": "recruitment/count_dialog.png",
+    "original_size": [
+      1601,
+      900
+    ],
+    "crop": [
+      546,
+      239,
+      190,
+      30
+    ],
+    "source_id": "0c3434c8-1ed9-4a53-8d22-13f2cddc9390",
+    "normalized_size": [
+      1280,
+      720
+    ]
+  },
+  {
+    "original_size": [
+      1601,
+      900
+    ],
+    "source": "user TIM screenshot 2026-10-27",
+    "crop": [
+      1187,
+      330,
+      49,
+      67
+    ],
+    "normalized_size": [
+      1280,
+      720
+    ],
+    "template": "recruitment/open_queue.png"
+  }
+]

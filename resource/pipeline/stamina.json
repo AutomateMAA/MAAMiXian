@@ -1,0 +1,606 @@
+{
+  "StaminaFarm": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "material": "coin",
+      "farm_grade": "highest",
+      "farm_count": 0,
+      "stamina_reserve": 0,
+      "adjust_affinity": true,
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    },
+    "next": []
+  },
+  "Stamina.OpenBasic": {
+    "recognition": "TemplateMatch",
+    "template": "stamina/start_training.png",
+    "roi": [
+      105,
+      490,
+      165,
+      205
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.ListReady": {
+    "recognition": "OCR",
+    "expected": "^基础训练$",
+    "roi": [
+      63,
+      13,
+      125,
+      36
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.TrainingSelected": {
+    "recognition": "TemplateMatch",
+    "template": "stamina/training_selected.png",
+    "roi": [
+      45,
+      75,
+      140,
+      75
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.AssessmentSelected": {
+    "recognition": "TemplateMatch",
+    "template": "stamina/assessment_selected.png",
+    "roi": [
+      45,
+      145,
+      140,
+      75
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.TrainingTab": {
+    "recognition": "OCR",
+    "expected": "^培养$",
+    "roi": [
+      0,
+      65,
+      225,
+      550
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.AssessmentTab": {
+    "recognition": "OCR",
+    "expected": "^考核$",
+    "roi": [
+      0,
+      65,
+      225,
+      550
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Category": {
+    "recognition": "OCR",
+    "expected": "^冬谷币$",
+    "roi": [
+      30,
+      143,
+      170,
+      455
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.StageTarget": {
+    "recognition": "OCR",
+    "expected": "冬谷币\\s*[：:·.]\\s*辰",
+    "roi": [
+      240,
+      150,
+      1040,
+      470
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.VerifyStage": {
+    "recognition": "OCR",
+    "expected": "冬谷币\\s*[：:·.]\\s*辰",
+    "roi": [
+      125,
+      75,
+      600,
+      55
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.BattleReady": {
+    "recognition": "OCR",
+    "expected": "^战前准备$",
+    "roi": [
+      60,
+      12,
+      120,
+      37
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Energy": {
+    "recognition": "OCR",
+    "expected": "^[0-9]+$",
+    "roi": [
+      1157,
+      12,
+      48,
+      33
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Cost": {
+    "recognition": "OCR",
+    "expected": "^-?[0-9]+$",
+    "roi": [
+      1113,
+      646,
+      41,
+      27
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Speed": {
+    "recognition": "OCR",
+    "expected": "^速通$",
+    "roi": [
+      987,
+      638,
+      88,
+      40
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      1014,
+      645,
+      30,
+      22
+    ],
+    "pre_wait_freezes": {
+      "time": 500,
+      "timeout": 3000,
+      "target": [
+        978,
+        627,
+        106,
+        60
+      ]
+    }
+  },
+  "Stamina.CountReady": {
+    "recognition": "TemplateMatch",
+    "template": "stamina/count_ready.png",
+    "roi": [
+      270,
+      122,
+      300,
+      95
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Count": {
+    "recognition": "OCR",
+    "expected": "^[0-9]+$",
+    "roi": [
+      700,
+      324,
+      80,
+      35
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Before": {
+    "recognition": "OCR",
+    "expected": "^[0-9]+$",
+    "roi": [
+      721,
+      216,
+      64,
+      44
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.After": {
+    "recognition": "OCR",
+    "expected": "^[0-9]+$",
+    "roi": [
+      851,
+      216,
+      64,
+      44
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Minus": {
+    "recognition": "TemplateMatch",
+    "template": "stamina/minus.png",
+    "roi": [
+      570,
+      308,
+      75,
+      70
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Plus": {
+    "recognition": "TemplateMatch",
+    "template": "stamina/plus.png",
+    "roi": [
+      833,
+      308,
+      75,
+      70
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Maximum": {
+    "recognition": "OCR",
+    "expected": "^最大$",
+    "roi": [
+      898,
+      323,
+      50,
+      35
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Confirm": {
+    "recognition": "TemplateMatch",
+    "template": "stamina/confirm.png",
+    "roi": [
+      810,
+      390,
+      100,
+      70
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      826,
+      409,
+      55,
+      24
+    ]
+  },
+  "Stamina.Cancel": {
+    "recognition": "TemplateMatch",
+    "template": "stamina/cancel.png",
+    "roi": [
+      575,
+      387,
+      175,
+      70
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.FullAffinity": {
+    "recognition": "OCR",
+    "expected": ".*好感已满.*",
+    "roi": [
+      484,
+      298,
+      310,
+      40
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.CancelAffinity": {
+    "recognition": "OCR",
+    "expected": ".*好感已满.*",
+    "roi": [
+      484,
+      298,
+      310,
+      40
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      490,
+      418,
+      40,
+      18
+    ]
+  },
+  "Stamina.ContinueAffinity": {
+    "recognition": "OCR",
+    "expected": ".*好感已满.*",
+    "roi": [
+      484,
+      298,
+      310,
+      40
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      751,
+      418,
+      40,
+      18
+    ]
+  },
+  "Stamina.Adjust": {
+    "recognition": "OCR",
+    "expected": "^调整$",
+    "roi": [
+      347,
+      500,
+      119,
+      35
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.AdjustReady": {
+    "recognition": "OCR",
+    "expected": "^器者调整$",
+    "roi": [
+      319,
+      160,
+      150,
+      34
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.AutoAdjust": {
+    "recognition": "OCR",
+    "expected": "^一键调(?:整)?$",
+    "roi": [
+      345,
+      516,
+      115,
+      40
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.ConfirmAdjust": {
+    "recognition": "OCR",
+    "expected": "^确定$",
+    "roi": [
+      891,
+      523,
+      77,
+      37
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.CancelAdjust": {
+    "recognition": "OCR",
+    "expected": "^取消$",
+    "roi": [
+      705,
+      523,
+      77,
+      37
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Settling": {
+    "recognition": "OCR",
+    "expected": "^关卡$",
+    "roi": [
+      85,
+      172,
+      135,
+      47
+    ],
+    "only_rec": false,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Finished": {
+    "recognition": "OCR",
+    "expected": "^结算完成$",
+    "roi": [
+      850,
+      69,
+      275,
+      70
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Stamina.Finish": {
+    "recognition": "OCR",
+    "expected": "^完成$",
+    "roi": [
+      1070,
+      622,
+      110,
+      37
+    ],
+    "only_rec": true,
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  }
+}

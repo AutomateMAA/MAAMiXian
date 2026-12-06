@@ -1,0 +1,62 @@
+name: Build MaaMiXian
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Validate and test
+        shell: pwsh
+        run: |
+          ./tools/validate.ps1
+          python -m pip install --only-binary=:all: -r requirements.txt
+          python -X utf8 -m unittest discover -s tests
+      - name: Build ZIP
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            if (-not (Test-Path -LiteralPath LICENSE -PathType Leaf)) {
+              throw 'Add the project code license before tagging a release.'
+            }
+            python tools/package.py --tag $env:GITHUB_REF_NAME
+          } else {
+            python tools/package.py
+          }
+      - uses: actions/upload-artifact@v6
+        with:
+          name: MaaMiXian-project
+          path: dist/*
+          if-no-files-found: error
+
+  draft-release:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: MaaMiXian-project
+          path: dist
+      - name: Create release draft
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes

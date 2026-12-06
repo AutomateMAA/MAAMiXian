@@ -1,0 +1,451 @@
+{
+  "Mail": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    },
+    "next": []
+  },
+  "TaskRewards": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    },
+    "next": []
+  },
+  "FreeShop": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    },
+    "next": []
+  },
+  "Guild": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "click_delay_ms": 500,
+      "step_timeout_ms": 5000,
+      "total_timeout_s": 0
+    },
+    "next": []
+  },
+  "Daily.MailOpen": {
+    "recognition": "TemplateMatch",
+    "template": "daily/mail.png",
+    "roi": [
+      0,
+      540,
+      90,
+      90
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.MailClaim": {
+    "recognition": "OCR",
+    "roi": [
+      47,
+      649,
+      140,
+      34
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "expected": "^全部领取$",
+    "only_rec": true
+  },
+  "Daily.MailClear": {
+    "recognition": "TemplateMatch",
+    "template": "daily/mail_header.png",
+    "roi": [
+      65,
+      5,
+      100,
+      55
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      690,
+      600,
+      30,
+      20
+    ]
+  },
+  "Daily.GuildOpen": {
+    "recognition": "TemplateMatch",
+    "template": "daily/guild.png",
+    "roi": [
+      155,
+      625,
+      85,
+      80
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.GuildBack": {
+    "recognition": "TemplateMatch",
+    "template": "daily/guild_back.png",
+    "roi": [
+      20,
+      5,
+      140,
+      55
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      45,
+      24,
+      12,
+      12
+    ]
+  },
+  "Daily.GuildDone": {
+    "recognition": "TemplateMatch",
+    "template": "daily/guild_done.png",
+    "roi": [
+      995,
+      625,
+      150,
+      80
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.ShopOpen": {
+    "recognition": "TemplateMatch",
+    "template": "daily/shop.png",
+    "roi": [
+      870,
+      640,
+      145,
+      65
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.ShopGift": {
+    "recognition": "OCR",
+    "roi": [
+      630,
+      104,
+      90,
+      43
+    ],
+    "threshold": 0.7,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "expected": "礼包",
+    "only_rec": true
+  },
+  "Daily.ShopCycle": {
+    "recognition": "OCR",
+    "roi": [
+      45,
+      403,
+      120,
+      40
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "expected": "循时补给",
+    "only_rec": true
+  },
+  "Daily.ShopClear": {
+    "recognition": "TemplateMatch",
+    "template": "daily/shop_header.png",
+    "roi": [
+      65,
+      5,
+      100,
+      55
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      690,
+      600,
+      30,
+      20
+    ]
+  },
+  "Daily.BuyButton": {
+    "recognition": "TemplateMatch",
+    "template": "daily/buy.png",
+    "roi": [
+      720,
+      495,
+      200,
+      75
+    ],
+    "threshold": 0.85,
+    "action": "DoNothing",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.TasksOpen": {
+    "recognition": "TemplateMatch",
+    "template": "daily/tasks.png",
+    "roi": [
+      1120,
+      640,
+      150,
+      70
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.TaskClear": {
+    "recognition": "TemplateMatch",
+    "template": "daily/task_header.png",
+    "roi": [
+      65,
+      5,
+      100,
+      55
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      270,
+      470,
+      20,
+      20
+    ]
+  },
+  "Daily.DailyTab": {
+    "recognition": "TemplateMatch",
+    "template": "daily/daily.png",
+    "roi": [
+      20,
+      100,
+      240,
+      180
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.WeeklyTab": {
+    "recognition": "TemplateMatch",
+    "template": "daily/weekly.png",
+    "roi": [
+      20,
+      270,
+      240,
+      200
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.TaskClaim": {
+    "recognition": "TemplateMatch",
+    "template": "daily/all_tasks.png",
+    "roi": [
+      670,
+      650,
+      250,
+      70
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.Reward": {
+    "recognition": "TemplateMatch",
+    "template": "daily/reward.png",
+    "roi": [
+      1150,
+      260,
+      65,
+      205
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      1200,
+      45,
+      30,
+      20
+    ],
+    "pre_wait_freezes": {
+      "time": 500,
+      "timeout": 5000,
+      "target": [
+        1150,
+        260,
+        65,
+        205
+      ]
+    }
+  },
+  "Daily.FreeCard": {
+    "recognition": "OCR",
+    "expected": "^免费$",
+    "roi": [
+      240,
+      645,
+      780,
+      65
+    ],
+    "threshold": 0.8,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "rate_limit": 250,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.FreePrice": {
+    "recognition": "OCR",
+    "expected": "^免费$",
+    "roi": [
+      452,
+      513,
+      93,
+      42
+    ],
+    "only_rec": true,
+    "threshold": 0.85,
+    "action": "Click",
+    "target": [
+      795,
+      527,
+      40,
+      16
+    ],
+    "pre_delay": 200,
+    "post_delay": 800,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.SoldOut": {
+    "recognition": "OCR",
+    "expected": "售罄",
+    "roi": [
+      240,
+      490,
+      780,
+      140
+    ],
+    "threshold": 0.8,
+    "action": "DoNothing",
+    "next": []
+  },
+  "Daily.TaskHome": {
+    "recognition": "TemplateMatch",
+    "template": "daily/task_home.png",
+    "roi": [
+      235,
+      5,
+      65,
+      55
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "pre_delay": 200,
+    "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  }
+}
