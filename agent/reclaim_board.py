@@ -41,11 +41,15 @@ def read_board(image):
         for col in range(SIZE):
             x, y = grid_center(row, col)
             patch = image[y - 15:y + 16, x - 15:x + 16, :3]
-            chroma = float(np.median(np.ptp(patch, axis=2)))
+            center_chroma = float(np.median(np.ptp(patch, axis=2)))
             value = float(np.median(patch.max(axis=2)))
-            if chroma >= 23 or value >= 117:
+            # Some planted tiles have a shaded center. Their colored leaves
+            # cover the rest of the cell, unlike the faint rings on empty soil.
+            interior = image[y - 23:y + 24, x - 23:x + 24, :3]
+            color_coverage = (np.ptp(interior, axis=2) >= 26).mean()
+            if color_coverage >= .30 or center_chroma >= 23 or value >= 117:
                 board |= 1 << (row * SIZE + col)
-            elif not (chroma <= 22 and 73 <= value <= 112):
+            elif not (color_coverage <= .15 and center_chroma <= 22 and 73 <= value <= 112):
                 # One ambiguous cell should not invalidate the whole board.
                 # Reserve it so the planner cannot drop a piece over it.
                 board |= 1 << (row * SIZE + col)

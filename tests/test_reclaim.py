@@ -8,11 +8,19 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'agent'))
 from reclaim import ReclaimWorkflow, available_entries
-from reclaim_board import COLS, ROWS, Piece, best_move, clear_lines, placements
+from reclaim_board import COLS, ROWS, Piece, best_move, clear_lines, grid_center, placements, read_board
 from workflow import StepTimeout
 
 
 class ReclaimTests(unittest.TestCase):
+    def test_dark_centers_on_planted_tiles_do_not_invalidate_board(self):
+        image = np.full((720, 1280, 3), 94, dtype=np.uint8)
+        for col in range(3, 8):
+            x, y = grid_center(7, col)
+            image[y - 23:y + 24, x - 23:x + 24] = [38, 147, 86]
+            image[y - 15:y + 16, x - 15:x + 16] = [41, 62, 50]
+        self.assertEqual(read_board(image), 0b11111000 << 56)
+
     def test_dots_count_only_certain_left_aligned_entries(self):
         image = np.full((720, 1280, 3), 70, dtype=np.uint8)
         self.assertEqual(available_entries(image), 0)
