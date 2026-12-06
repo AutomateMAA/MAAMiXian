@@ -8,6 +8,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'agent'))
 from reclaim import ReclaimWorkflow, available_entries
+from reclaim_board import COLS, ROWS, Piece, best_move, clear_lines, placements
 
 
 class ReclaimTests(unittest.TestCase):
@@ -23,6 +24,7 @@ class ReclaimTests(unittest.TestCase):
     def test_stops_when_settlement_did_not_reduce_entries(self):
         workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
         workflow.root = ROOT
+        workflow.high_score = False
         workflow.snapshot = Mock()
         workflow.hit = Mock(return_value=True)
         workflow.step = Mock()
@@ -43,3 +45,31 @@ class ReclaimTests(unittest.TestCase):
         workflow.settle()
         self.assertNotIn(call('Reclaim.Confirm', click=True), workflow.step.call_args_list)
         workflow.step.assert_any_call('Reclaim.Exit', click=True)
+
+    def test_clear_intersecting_row_and_column_together(self):
+        board = ROWS[0] | COLS[0] | (1 << 9)
+        self.assertEqual(clear_lines(board), (1 << 9, 2))
+
+    def test_planner_can_place_small_piece_first_to_make_room(self):
+        board = ROWS[0] ^ 1
+        single = Piece(0, ((0, 0),), (0, 0), (0, 0))
+        bar = Piece(1, tuple((0, col) for col in range(5)), (0, 0), (0, 0))
+        piece, row, col = best_move(board, (single, bar))
+        self.assertEqual((piece.slot, row, col), (0, 0, 0))
+        mask = next(mask for r, c, mask in placements(piece.cells) if (r, c) == (row, col))
+        self.assertEqual(board & mask, 0)
+
+    def test_high_score_runs_instead_of_immediate_settlement(self):
+        workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
+        workflow.root = ROOT
+        workflow.high_score = True
+        workflow.snapshot = Mock()
+        workflow.hit = Mock(return_value=True)
+        workflow.step = Mock()
+        workflow.settle = Mock()
+        workflow.play_high_score = Mock()
+        workflow.remaining_entries = Mock(side_effect=[1, 0])
+        with patch('reclaim.active_event', return_value=True):
+            self.assertTrue(workflow.reclaim())
+        workflow.play_high_score.assert_called_once()
+        workflow.settle.assert_not_called()

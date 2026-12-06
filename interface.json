@@ -167,7 +167,10 @@
       "group": [
         "minigames"
       ],
-      "description": "活动期间使用现有体力，开局后提前结算刷次数。结束后返回活动页。"
+      "description": "活动期间消耗当前体力，可选择刷次数或自动摆放地块争取高分。",
+      "option": [
+        "ReclaimMode"
+      ]
     }
   ],
   "agent": {
@@ -1111,6 +1114,35 @@
             "TaskRewards": {
               "custom_action_param": {
                 "claim_travel": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ReclaimMode": {
+      "type": "select",
+      "label": "垦荒模式",
+      "default_case": "Count",
+      "cases": [
+        {
+          "name": "Count",
+          "label": "刷次数",
+          "pipeline_override": {
+            "EventReclaim": {
+              "custom_action_param": {
+                "reclaim_mode": "count"
+              }
+            }
+          }
+        },
+        {
+          "name": "HighScore",
+          "label": "高分模式",
+          "pipeline_override": {
+            "EventReclaim": {
+              "custom_action_param": {
+                "reclaim_mode": "high_score"
               }
             }
           }
