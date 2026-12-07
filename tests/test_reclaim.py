@@ -13,6 +13,22 @@ from workflow import StepTimeout
 
 
 class ReclaimTests(unittest.TestCase):
+    def test_high_score_keeps_playing_past_fifteen_minutes(self):
+        workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
+        workflow.step = Mock()
+        workflow.drag_piece = Mock()
+        workflow.exit_result = Mock()
+        piece = Piece(0, ((0, 0),), (1138, 175), (0, 0))
+        workflow.board_state = Mock(side_effect=[
+            ('board', 0, (piece,), None),
+            ('board', 1, (piece,), None),
+            ('result', 0, (), None),
+        ])
+        with patch('reclaim.time.monotonic', side_effect=[0, 1, 901, 902]):
+            workflow.play_high_score()
+        self.assertEqual(workflow.drag_piece.call_count, 2)
+        workflow.exit_result.assert_called_once()
+
     def test_mirrored_l_retry_changes_horizontal_anchor(self):
         piece = Piece(0, ((0, 2), (1, 2), (2, 0), (2, 1), (2, 2)), (1168, 175), (1, 2))
         first = drag_target(piece, 4, 3, 0)

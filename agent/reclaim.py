@@ -109,8 +109,7 @@ class ReclaimWorkflow(DailyWorkflow):
         moves = 0
         stagnant = 0
         reason = '棋盘读数未稳定'
-        deadline = time.monotonic() + 900
-        while state == 'board' and time.monotonic() < deadline:
+        while state == 'board':
             move = recovery_move(board, tray, misses)
             if move is None:
                 # A manual placement or a refill may be in progress. Keep
@@ -162,8 +161,6 @@ class ReclaimWorkflow(DailyWorkflow):
         if state == 'result':
             self.exit_result()
         else:
-            if time.monotonic() >= deadline:
-                reason = '达到单局运行时限'
             raise StepTimeout(f'垦荒高分模式已放置 {moves} 块：{reason}，保留当前对局')
 
     def reclaim(self):
