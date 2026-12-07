@@ -19,7 +19,8 @@
     "attach": {
       "click_delay_ms": 500,
       "step_timeout_ms": 5000,
-      "total_timeout_s": 0
+      "total_timeout_s": 0,
+      "claim_travel": true
     },
     "next": []
   },
@@ -107,12 +108,15 @@
   },
   "Daily.GuildOpen": {
     "recognition": "TemplateMatch",
-    "template": "daily/guild.png",
+    "template": [
+      "daily/guild.png",
+      "daily/guild_current.png"
+    ],
     "roi": [
-      155,
-      625,
-      85,
-      80
+      70,
+      620,
+      170,
+      85
     ],
     "threshold": 0.85,
     "action": "Click",
@@ -445,6 +449,110 @@
     "action": "Click",
     "pre_delay": 200,
     "post_delay": 600,
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.GuildOpenText": {
+    "recognition": "OCR",
+    "expected": "^行会$",
+    "roi": [
+      75,
+      655,
+      152,
+      53
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.TravelOpen": {
+    "recognition": "TemplateMatch",
+    "template": "daily/travel.png",
+    "roi": [
+      710,
+      635,
+      157,
+      73
+    ],
+    "threshold": 0.85,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.TravelReady": {
+    "recognition": "OCR",
+    "expected": "^游历$",
+    "roi": [
+      70,
+      5,
+      108,
+      51
+    ],
+    "threshold": 0.65,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.TravelBack": {
+    "recognition": "OCR",
+    "expected": "^游历$",
+    "roi": [
+      70,
+      5,
+      108,
+      51
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      38,
+      14,
+      35,
+      32
+    ]
+  },
+  "Daily.TravelTasks": {
+    "recognition": "OCR",
+    "expected": "^任务$",
+    "roi": [
+      7,
+      260,
+      114,
+      108
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.TravelRewards": {
+    "recognition": "OCR",
+    "expected": "^奖励$",
+    "roi": [
+      7,
+      110,
+      114,
+      110
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Daily.TravelClaim": {
+    "recognition": "OCR",
+    "expected": "^全部领取$",
+    "roi": [
+      215,
+      605,
+      910,
+      111
+    ],
+    "threshold": 0.65,
+    "action": "Click",
     "timeout": 5000,
     "next": []
   }

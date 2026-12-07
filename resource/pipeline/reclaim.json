@@ -1,0 +1,163 @@
+{
+  "EventReclaim": {
+    "recognition": "DirectHit",
+    "action": "Custom",
+    "custom_action": "MaaMiXianWorkflow",
+    "custom_action_param": {},
+    "attach": {
+      "step_timeout_ms": 5000
+    },
+    "next": []
+  },
+  "Reclaim.Open": {
+    "recognition": "TemplateMatch",
+    "template": "reclaim/open.png",
+    "roi": [
+      934,
+      567,
+      228,
+      88
+    ],
+    "threshold": 0.84,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.Lobby": {
+    "recognition": "TemplateMatch",
+    "template": "reclaim/start.png",
+    "roi": [
+      525,
+      550,
+      222,
+      77
+    ],
+    "threshold": 0.84,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.Start": {
+    "recognition": "TemplateMatch",
+    "template": "reclaim/start.png",
+    "roi": [
+      525,
+      550,
+      222,
+      77
+    ],
+    "threshold": 0.84,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.Back": {
+    "recognition": "TemplateMatch",
+    "template": "reclaim/start.png",
+    "roi": [
+      525,
+      550,
+      222,
+      77
+    ],
+    "threshold": 0.84,
+    "action": "Click",
+    "timeout": 5000,
+    "next": [],
+    "target": [
+      38,
+      15,
+      37,
+      34
+    ]
+  },
+  "Reclaim.Settle": {
+    "recognition": "TemplateMatch",
+    "template": "reclaim/settle.png",
+    "roi": [
+      77,
+      610,
+      210,
+      78
+    ],
+    "threshold": 0.84,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.Result": {
+    "recognition": "TemplateMatch",
+    "template": "reclaim/result.png",
+    "roi": [
+      315,
+      230,
+      280,
+      100
+    ],
+    "threshold": 0.84,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.Exit": {
+    "recognition": "TemplateMatch",
+    "template": "reclaim/exit.png",
+    "roi": [
+      125,
+      364,
+      190,
+      72
+    ],
+    "threshold": 0.84,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.ConfirmTitle": {
+    "recognition": "OCR",
+    "expected": "确认\\s*提前结算",
+    "roi": [
+      270,
+      185,
+      735,
+      235
+    ],
+    "threshold": 0.72,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.Drag": {
+    "recognition": "DirectHit",
+    "action": "Swipe",
+    "begin": [1138, 175],
+    "end": [453, 187],
+    "duration": 850,
+    "end_hold": 320,
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.Confirm": {
+    "recognition": "OCR",
+    "expected": "^退出$",
+    "roi": [
+      707,
+      420,
+      195,
+      49
+    ],
+    "threshold": 0.72,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Reclaim.CancelSettle": {
+    "recognition": "OCR",
+    "expected": "^返回$",
+    "roi": [450, 420, 187, 49],
+    "threshold": 0.72,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  }
+}

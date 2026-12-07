@@ -19,13 +19,14 @@ class BalanceTests(unittest.TestCase):
    self.assertEqual(target,key);self.assertIn(key,self.cfg['stages'][stage])
  def test_tied_stage_prefers_less_abundant_companion(self):
   self.counts.update(wax=0,seaweed=1,gem=90)
-  self.assertEqual(choose_stage(self.counts,self.cfg['stages'],self.counts),('wax','11'))
+  stages={'11':['wax','seaweed'],'12':['wax','gem']}
+  self.assertEqual(choose_stage(self.counts,stages,self.counts),('wax','11'))
  def test_gold_filter_excludes_lower_blue(self):
   self.counts['lacquer']=0;self.counts['mineral']=5
   keys=[m['id'] for m in self.cfg['materials'] if m['tier']=='gold']
   self.assertEqual(choose_stage(self.counts,self.cfg['stages'],keys)[0],'mineral')
  def test_event_start_and_end_boundaries(self):
-  for date,result in [('2026-11-07T09:59:59+08:00',False),('2026-11-07T10:00:00+08:00',True),('2026-12-03T09:59:00+08:00',False)]:
+  for date,result in [('2026-12-03T09:59:59+08:00',False),('2026-12-03T10:00:00+08:00',True),('2026-12-24T09:59:00+08:00',False)]:
    self.assertEqual(active_event(self.cfg,datetime.fromisoformat(date)),result)
  def test_scans_once_then_spends_stamina_on_same_stage(self):
   w=BalancedWorkflow.__new__(BalancedWorkflow)

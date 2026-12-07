@@ -20,6 +20,7 @@ def release_files():
         "README.md",
         "THIRD_PARTY_NOTICES.md",
         "tools/install.ps1",
+        "tools/configure_profiles.py",
         "resource/config/event_farming.json",
     ):
         yield ROOT / name

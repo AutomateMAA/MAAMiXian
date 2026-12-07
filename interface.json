@@ -2,7 +2,7 @@
   "interface_version": 2,
   "name": "MaaMiXian",
   "label": "MaaMiXian · 五花米线",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "icon": "./Assets/logo.png",
   "description": "MuMu平板模式；启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取、邮件、任务奖励、免费商店和行会签到。",
   "controller": [
@@ -20,6 +20,13 @@
       "path": [
         "./resource"
       ]
+    },
+    {
+      "name": "Minigames",
+      "label": "物华弥新 · 小游戏",
+      "path": [
+        "./resource"
+      ]
     }
   ],
   "task": [
@@ -27,13 +34,28 @@
       "name": "StartUp",
       "label": "启动游戏",
       "entry": "StartUp",
-      "description": "启动物华弥新，关闭公告并进入；等待签到奖励、点击空白后关闭签到，连续识别推广弹窗的关闭标记，确认主页。"
+      "description": "启动物华弥新，关闭公告并进入；等待签到奖励、点击空白后关闭签到，连续识别推广弹窗的关闭标记，确认主页。",
+      "option": [
+        "GameChannel"
+      ],
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "name": "GeneralTraining",
       "label": "通识演训（统一外勤）",
       "entry": "GeneralTraining",
-      "description": "已完成时先一键领取，再统一外勤；统一召回等未支持状态超时后返回主页并继续下一任务。"
+      "description": "已完成时先一键领取，再统一外勤；统一召回等未支持状态超时后返回主页并继续下一任务。",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "label": "器者征集",
@@ -42,6 +64,12 @@
       "entry": "Recruitment",
       "option": [
         "UseAcceleration"
+      ],
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
@@ -51,31 +79,64 @@
       "option": [
         "TeaCount"
       ],
-      "description": "默认使用第一种茶叶，按设置次数泡茶；优先邀请红心小于10的器者，对话优先红心选项，否则选最下方，完成后返回主页。"
+      "description": "默认使用第一种茶叶，按设置次数泡茶；优先邀请红心小于10的器者，对话优先红心选项，否则选最下方，完成后返回主页。",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "name": "Mail",
       "label": "领取邮件",
       "description": "全部领取邮件附件，关闭奖励后返回主页。",
-      "entry": "Mail"
+      "entry": "Mail",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "name": "TaskRewards",
       "label": "领取任务奖励",
-      "description": "分别检查日常和周常，仅在底部出现全部领取时点击，缺失则超时跳过该页。",
-      "entry": "TaskRewards"
+      "description": "领取日常和周常任务奖励，可选领取游历的任务与奖励。只点击全部领取。",
+      "entry": "TaskRewards",
+      "option": [
+        "ClaimTravel"
+      ],
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "name": "FreeShop",
       "label": "商店免费购物",
       "description": "礼包的循时补给中仅领取明确标价免费的商品；购买前再次核验弹窗免费价格，售罄跳过。",
-      "entry": "FreeShop"
+      "entry": "FreeShop",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "name": "Guild",
       "label": "行会签到",
       "description": "进入行会等待自动签到奖励，关闭奖励后点击左上角返回。",
-      "entry": "Guild"
+      "entry": "Guild",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "name": "CompanyCollect",
@@ -86,7 +147,13 @@
         "CollectAffinity",
         "UseMachine"
       ],
-      "description": "分别控制收取资源、获取感应和博行易物机；关闭奖励弹窗后返回主页，易物机投币一次。"
+      "description": "分别控制收取资源、获取感应和博行易物机；关闭奖励弹窗后返回主页，易物机投币一次。",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "name": "StaminaFarm",
@@ -98,7 +165,13 @@
         "FarmReserve",
         "FarmAdjustAffinity"
       ],
-      "description": "九种材料关速通，指定总次数或刷到当前体力不足；支持保留体力和好感满时一键调整。"
+      "description": "九种材料关速通，指定总次数或刷到当前体力不足；支持保留体力和好感满时一键调整。",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
     },
     {
       "name": "BalancedFarm",
@@ -110,13 +183,40 @@
         "BalanceCount",
         "BalanceReserve",
         "BalanceAdjustAffinity"
+      ],
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
       ]
     },
     {
       "name": "ShutDown",
       "label": "关闭游戏",
       "entry": "ShutDown",
-      "description": "通过MaaFramework结束物华弥新应用进程，建议放在日常队列最后。"
+      "description": "通过MaaFramework结束物华弥新应用进程，建议放在日常队列最后。",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
+    },
+    {
+      "name": "EventReclaim",
+      "entry": "EventReclaim",
+      "label": "山河有灵 · 垦荒拓野",
+      "group": [
+        "minigames"
+      ],
+      "description": "活动期间消耗当前体力，可选择刷次数或自动摆放地块争取高分。",
+      "option": [
+        "ReclaimMode"
+      ],
+      "resource": [
+        "Minigames"
+      ]
     }
   ],
   "agent": {
@@ -1007,6 +1107,167 @@
           }
         }
       ]
+    },
+    "GameChannel": {
+      "type": "select",
+      "label": "游戏渠道",
+      "default_case": "Official",
+      "cases": [
+        {
+          "name": "Official",
+          "label": "官服",
+          "pipeline_override": {
+            "StartUp": {
+              "custom_action_param": {
+                "game_channel": "official"
+              }
+            }
+          }
+        },
+        {
+          "name": "Bilibili",
+          "label": "B 服",
+          "pipeline_override": {
+            "StartUp": {
+              "custom_action_param": {
+                "game_channel": "bilibili"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ClaimTravel": {
+      "type": "switch",
+      "label": "领取游历奖励",
+      "default_case": "Yes",
+      "cases": [
+        {
+          "name": "Yes",
+          "label": "开启",
+          "pipeline_override": {
+            "TaskRewards": {
+              "custom_action_param": {
+                "claim_travel": true
+              }
+            }
+          }
+        },
+        {
+          "name": "No",
+          "label": "关闭",
+          "pipeline_override": {
+            "TaskRewards": {
+              "custom_action_param": {
+                "claim_travel": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "ReclaimMode": {
+      "type": "select",
+      "label": "垦荒模式",
+      "default_case": "Count",
+      "cases": [
+        {
+          "name": "Count",
+          "label": "刷次数",
+          "pipeline_override": {
+            "EventReclaim": {
+              "custom_action_param": {
+                "reclaim_mode": "count"
+              }
+            }
+          }
+        },
+        {
+          "name": "HighScore",
+          "label": "高分模式",
+          "pipeline_override": {
+            "EventReclaim": {
+              "custom_action_param": {
+                "reclaim_mode": "high_score"
+              }
+            }
+          }
+        }
+      ]
     }
-  }
+  },
+  "group": [
+    {
+      "name": "daily",
+      "label": "日常功能"
+    },
+    {
+      "name": "minigames",
+      "label": "各种小游戏"
+    }
+  ],
+  "preset": [
+    {
+      "name": "日常任务",
+      "task": [
+        {
+          "name": "StartUp",
+          "enabled": false
+        },
+        {
+          "name": "GeneralTraining",
+          "enabled": false
+        },
+        {
+          "name": "Recruitment",
+          "enabled": false
+        },
+        {
+          "name": "Tea",
+          "enabled": false
+        },
+        {
+          "name": "Mail",
+          "enabled": false
+        },
+        {
+          "name": "TaskRewards",
+          "enabled": false
+        },
+        {
+          "name": "FreeShop",
+          "enabled": false
+        },
+        {
+          "name": "Guild",
+          "enabled": false
+        },
+        {
+          "name": "CompanyCollect",
+          "enabled": false
+        },
+        {
+          "name": "StaminaFarm",
+          "enabled": false
+        },
+        {
+          "name": "BalancedFarm",
+          "enabled": false
+        },
+        {
+          "name": "ShutDown",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "name": "各种小游戏",
+      "task": [
+        {
+          "name": "EventReclaim",
+          "enabled": false
+        }
+      ]
+    }
+  ]
 }

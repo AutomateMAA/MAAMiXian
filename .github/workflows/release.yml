@@ -36,9 +36,12 @@ jobs:
           } else {
             python tools/package.py
           }
+      - name: Assemble Windows x64 portable package
+        shell: pwsh
+        run: ./tools/package-portable.ps1
       - uses: actions/upload-artifact@v6
         with:
-          name: MaaMiXian-project
+          name: MaaMiXian-packages
           path: dist/*
           if-no-files-found: error
 
@@ -51,7 +54,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v7
         with:
-          name: MaaMiXian-project
+          name: MaaMiXian-packages
           path: dist
       - name: Create release draft
         shell: bash

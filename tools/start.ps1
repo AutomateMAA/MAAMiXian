@@ -14,4 +14,6 @@ Copy-Item -LiteralPath (Join-Path $projectRoot 'interface.json') -Destination $R
 Copy-Item -LiteralPath (Join-Path $projectRoot 'resource') -Destination $RuntimePath -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $projectRoot 'agent') -Destination $RuntimePath -Recurse -Force
 Copy-Item -LiteralPath (Join-Path $projectRoot 'Assets') -Destination $RuntimePath -Recurse -Force
+& (Join-Path $RuntimePath 'python/python.exe') -X utf8 (Join-Path $PSScriptRoot 'configure_profiles.py') $RuntimePath
+if ($LASTEXITCODE -ne 0) { throw 'Could not configure MaaMiXian profiles.' }
 Start-Process -FilePath $exe -WorkingDirectory $RuntimePath

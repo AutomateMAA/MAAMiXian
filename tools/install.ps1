@@ -69,6 +69,8 @@ try {
     $interface = Get-Content -LiteralPath (Join-Path $root 'interface.json') -Raw | ConvertFrom-Json -AsHashtable
     $interface.agent.child_exec = './.agent-python/Scripts/python.exe'
     $interface | ConvertTo-Json -Depth 100 | Set-Content -LiteralPath $piPath -Encoding utf8
+    & $python -X utf8 (Join-Path $PSScriptRoot 'configure_profiles.py') $client
+    if ($LASTEXITCODE -ne 0) { throw 'Could not configure MaaMiXian profiles.' }
     Write-Output "Installed MaaMiXian. Start: $exe"
 } finally {
     foreach ($name in $ocrFiles.Keys) {

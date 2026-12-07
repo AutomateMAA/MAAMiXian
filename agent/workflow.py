@@ -307,6 +307,10 @@ def run_workflow(context, argv, root):
             from balanced import BalancedWorkflow
             workflow = BalancedWorkflow(context, params, root)
             return workflow.balanced()
+        if argv.node_name == 'EventReclaim':
+            from reclaim import ReclaimWorkflow
+            workflow = ReclaimWorkflow(context, params, root)
+            return workflow.reclaim()
         if argv.node_name == 'StaminaFarm':
             from farming import FarmingWorkflow
             workflow = FarmingWorkflow(context, params, root)
@@ -335,6 +339,9 @@ def run_workflow(context, argv, root):
         log.warning('当前任务跳过: %s', exc, exc_info=True)
         if argv.node_name == 'StartUp':
             log.error('启动未完成，保留当前页面供检查')
+            return False
+        if argv.node_name == 'EventReclaim':
+            log.error('垦荒未完成，保留当前页面供检查')
             return False
         if workflow is None or context.tasker.stopping:
             return False
