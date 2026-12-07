@@ -1,6 +1,6 @@
 # MaaMiXian · 物华弥新
 
-基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 的独立游戏资源项目。当前版本为 1.1.0，包含启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取和日常领取。器者征集支持可选的一键加速循环，默认关闭加速。详细设置见 [执行节奏、超时与加速说明](docs/acceleration.md)。
+基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 的独立游戏资源项目。包含启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取和日常领取。器者征集支持可选的一键加速循环，默认关闭加速。详细设置见 [执行节奏、超时与加速说明](docs/acceleration.md)。
 
 ## 当前任务
 
@@ -33,7 +33,7 @@
 
 ## 安装
 
-从 Release 下载 Windows x64 的 `MaaMiXian-v版本-win-x64-MFAA.zip`，解压后运行 `MFAAvalonia.exe`。首次在客户端选择模拟器并配置任务。首次安装、试打包和发布步骤见 [安装与发布](docs/release.md)。已有的本机调试环境见 [开发环境](docs/runtime.md)。
+在 [GitHub Releases](https://github.com/AutomateMAA/MAAMiXian/releases/latest) 的 **Assets** 下下载 `MaaMiXian-v版本-win-x64-MFAA.zip`。完整解压后，双击根目录的 `MFAAvalonia.exe`。首次在客户端选择模拟器并配置任务。GitHub 自动生成的 **Source code** 压缩包仅包含源码。安装和发版步骤见 [安装与发布](docs/release.md)。
 
 
 ## 文件说明

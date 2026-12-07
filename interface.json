@@ -2,7 +2,7 @@
   "interface_version": 2,
   "name": "MaaMiXian",
   "label": "MaaMiXian · 五花米线",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "icon": "./Assets/logo.png",
   "description": "MuMu平板模式；启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取、邮件、任务奖励、免费商店和行会签到。",
   "controller": [

@@ -30,14 +30,16 @@ git push -u origin main
 
 ## 发版
 
-试装通过后，核对 `interface.json` 的 `version`，提交并推送，再给同一提交打标签。当前版本的命令如下：
+试装通过后，先在 `interface.json` 更新 `version` 并合入 `main`。在已同步的 `main` 上，用该版本生成标签：
 
 ```powershell
-git tag -a v1.1.0 -m "修复已知问题&支持垦荒拓野"
-git push origin v1.1.0
+$version = (Get-Content -Raw interface.json | ConvertFrom-Json).version
+$tag = "v$version"
+git tag -a $tag -m "填写本次更新说明"
+git push origin $tag
 ```
 
-工作流用标签和项目版本交叉校验，随后把 ZIP 和 SHA-256 上传到 Release 草稿。打开 **Releases**，检查资产和发布说明，点击 **Publish release**。如果仓库或组织限制 `GITHUB_TOKEN` 写权限，可从 Actions 下载产物，再在 Releases 手动创建草稿并附上两个文件。
+工作流用标签和项目版本交叉校验，随后把 ZIP 和 SHA-256 上传到 Release 草稿。在 **Assets** 看到 `-win-x64-MFAA.zip` 及对应的 `.sha256` 后，再点 **Publish release**。如果需要手动上传，从当次 Actions 的 **Artifacts** 下载并解开 `MaaMiXian-packages`，把里面的便携 ZIP 和校验文件添加到 Release。
 
 ## 本地打包
 
@@ -45,7 +47,7 @@ git push origin v1.1.0
 pwsh -File ./tools/validate.ps1
 py -3.13 -m pip install -r requirements.txt
 py -3.13 -X utf8 -m unittest discover -s tests
-py -3.13 tools/package.py --tag v1.1.0
+py -3.13 tools/package.py
 pwsh -File ./tools/package-portable.ps1
 ```
 
