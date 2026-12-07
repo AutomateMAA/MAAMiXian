@@ -55,7 +55,11 @@ try {
     $hashes = @{
         'det.onnx' = '66C0F34CAAF432553710FD9973A7134D8CF924DB7109310C3D2562DCC39B209D'
         'rec.onnx' = '7DCF6298D77D2A6EB44C1EBEED990826CA895A9C68D955A3EACE00763D052949'
-        'keys.txt' = '769E7FA79BB297B5F18D8DBD149E364A45BC61F2B3F574E5EA836F0B261C23A6'
+        # Upstream uses LF; Windows checkouts may use CRLF.
+        'keys.txt' = @(
+            'B5F2BFE2BDD9448429E3E82B51C789775D9B42F2403D082B00662EB77E401C5D'
+            '769E7FA79BB297B5F18D8DBD149E364A45BC61F2B3F574E5EA836F0B261C23A6'
+        )
     }
     foreach ($name in $hashes.Keys) {
         $file = Join-Path $ocr $name
@@ -64,7 +68,7 @@ try {
         } else {
             Invoke-WebRequest -Uri "https://raw.githubusercontent.com/MaaXYZ/MaaCommonAssets/main/OCR/ppocr_v6/small/$name" -OutFile $file
         }
-        if ((Get-FileHash -LiteralPath $file).Hash -ne $hashes[$name]) { throw "Unexpected checksum: $name" }
+        if ((Get-FileHash -LiteralPath $file).Hash -notin $hashes[$name]) { throw "Unexpected OCR checksum: $name" }
     }
     $notices = Join-Path $app 'upstream-licenses'
     New-Item -ItemType Directory -Path $notices -Force | Out-Null
@@ -86,6 +90,12 @@ try {
     [IO.Compression.ZipFile]::CreateFromDirectory($app, $archive)
     $hash = (Get-FileHash -LiteralPath $archive).Hash.ToLowerInvariant()
     "$hash  $([IO.Path]::GetFileName($archive))" | Set-Content -LiteralPath "$archive.sha256" -Encoding ascii
+} catch {
+    if ($env:GITHUB_ACTIONS -eq 'true') {
+        $message = $_.Exception.Message.Replace('%', '%25').Replace("`r", '%0D').Replace("`n", '%0A')
+        Write-Host "::error file=tools/package-portable.ps1,title=Portable package failed::$message"
+    }
+    throw
 } finally {
     $checked = (Resolve-Path -LiteralPath $work).Path
     $prefix = (Resolve-Path -LiteralPath $dist).Path + [IO.Path]::DirectorySeparatorChar
