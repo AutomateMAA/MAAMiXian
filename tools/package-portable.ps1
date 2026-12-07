@@ -45,6 +45,7 @@ try {
         Copy-Item -LiteralPath "$work/project/LICENSE" -Destination "$app/LICENSE-MaaMiXian.txt"
     }
     Copy-Item -LiteralPath "$app/Assets/logo.ico" -Destination "$app/logo.ico" -Force
+    & python "$PSScriptRoot/embed_exe_icon.py" "$app/MaaMiXian.exe" "$app/logo.ico"
 
     Expand-Archive -LiteralPath $PythonArchive -DestinationPath "$app/python"
     @('python313.zip', '.', 'Lib/site-packages', 'import site') |
