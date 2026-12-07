@@ -1,6 +1,17 @@
 # MaaMiXian · 物华弥新
 
-基于 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 的独立游戏资源项目。包含启动游戏、通识外勤、器者征集、饮茶、派遣公司收取、体力刷取和日常领取。器者征集支持可选的一键加速循环，默认关闭加速。详细设置见 [执行节奏、超时与加速说明](docs/acceleration.md)。
+MaaMiXian 是《物华弥新》的自动化小助手，支持日常任务、体力刷取和部分活动玩法。项目使用 [MaaFramework](https://github.com/MaaXYZ/MaaFramework) 进行图像识别、OCR 和模拟器控制，使用 [MFAAvalonia](https://github.com/MaaXYZ/MFAAvalonia) 提供任务配置和运行界面。
+
+**[下载最新版 Windows 便携包](https://github.com/AutomateMAA/MAAMiXian/releases/latest)**
+
+## 下载与安装
+
+1. 打开 [GitHub Releases](https://github.com/AutomateMAA/MAAMiXian/releases/latest)，展开 **Assets**，下载 `MaaMiXian-v版本-win-x64-MFAA.zip`。GitHub 自动生成的 **Source code** 压缩包仅供查看源码。
+2. 将 ZIP 完整解压到可写目录，双击根目录的 `MaaMiXian.exe`。便携包已包含客户端、Python Agent、OCR 模型和任务资源。
+3. 启动 MuMu 模拟器，开启 ADB 调试，使用横屏平板模式。测试分辨率为 **1600×900**。
+4. 首次打开时，在客户端选择 **MuMu 安卓模拟器** 并连接。按需添加「日常任务」和「各种小游戏」配置中的任务。使用「启动游戏」任务时，选择与账号一致的官服或 B 服。
+
+升级时可解压到新目录。需要沿用设置时，先备份旧目录的 `config/`，再迁移到新目录。运行库提示、校验文件和打包说明见仓库内的 [安装与发布](docs/release.md)。
 
 ## 当前任务
 
@@ -18,7 +29,7 @@
 
 [饮茶](docs/tea.md)：默认第一种茶叶，可选1至7次；按红心数字选人，对话优先红心、否则选末项。
 
-[器者征集流程及测试说明](docs/recruitment.md)，支持领取结果、跳过动画、按库存选择1~4次征集、可选加速循环并返回主页。
+[器者征集流程及测试说明](docs/recruitment.md)，支持领取结果、跳过动画、按库存选择1~4次征集、可选加速循环并返回主页。加速默认关闭，详见 [执行节奏、超时与加速说明](docs/acceleration.md)。
 
 以下为通识外勤：
 
@@ -31,11 +42,6 @@
 - 已完成外勤通过OCR识别“一键领取”并领取，然后继续派遣；外勤仍在进行时的“统一召回”保持等待单步超时后返回主页，继续下一任务。
 - 当前完成判断为“提交确认并返回主页”；尚无派遣成功状态截图，不能独立证明所有外勤都已派出，需首次实测核对。
 
-## 安装
-
-在 [GitHub Releases](https://github.com/AutomateMAA/MAAMiXian/releases/latest) 的 **Assets** 下下载 `MaaMiXian-v版本-win-x64-MFAA.zip`。完整解压后，双击根目录的 `MFAAvalonia.exe`。首次在客户端选择模拟器并配置任务。GitHub 自动生成的 **Source code** 压缩包仅包含源码。安装和发版步骤见 [安装与发布](docs/release.md)。
-
-
 ## 文件说明
 
 - `interface.json`：控制器、资源包和任务入口。
@@ -47,11 +53,19 @@
 
 附件原始尺寸为 1601×900，已归一化为 1280×720 后裁剪；实际 MuMu 1600×900 的截图会由控制器缩放到 1280×720。该 1 像素差异和缩放算法差异需在实测中确认。模板不包含账号头像、昵称或主界面立绘。
 
-## 参考
+## 框架与协议
 
-- [Pipeline 协议](https://github.com/MaaXYZ/MaaFramework/blob/main/docs/zh_cn/3.1-任务流水线协议.md)
-- [Project Interface V2](https://github.com/MaaXYZ/MaaFramework/blob/main/docs/zh_cn/3.3-ProjectInterfaceV2协议.md)
+任务入口和控制器定义在 `interface.json`，遵循 Project Interface V2。识别、点击和页面流转由 MaaFramework 的 Pipeline 执行。MFAAvalonia 读取这些配置，供用户选择设备、设置选项和运行任务。
 
-依赖许可和游戏识别模板说明见 [第三方项目和素材说明](THIRD_PARTY_NOTICES.md)。
+- [MaaFramework Pipeline 协议](https://maafw.com/docs/3.1-PipelineProtocol/)
+- [MaaFramework Project Interface V2 协议](https://maafw.com/docs/3.3-ProjectInterfaceV2/)
 
 新任务可按 [任务提供模板](docs/task-spec.md) 整理录屏、分支和结束条件。
+
+## 致谢
+
+- 感谢提供自动化引擎、Python 接口与客户端的开发者。[MaaFramework](https://github.com/MaaXYZ/MaaFramework) · [MFAAvalonia](https://github.com/MaaXYZ/MFAAvalonia)
+- 感谢提供 OCR 模型和推理资源的项目。[MaaCommonAssets](https://github.com/MaaXYZ/MaaCommonAssets) · [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)
+- 项目结构、任务组织和发布流程参考了其他 Maa 项目，README 的下载说明参考了 MaaPetit。[MaaPracticeBoilerplate](https://github.com/MaaXYZ/MaaPracticeBoilerplate) · [M9A](https://github.com/MAA1999/M9A) · [MaaTOT](https://github.com/Coxwtwo/MaaTOT) · [MaaPetit](https://github.com/architect9331/MaaPetit)
+
+项目代码采用 [MIT 许可证](LICENSE)。第三方依赖与游戏素材的权利说明见 [第三方项目和素材说明](THIRD_PARTY_NOTICES.md)。
