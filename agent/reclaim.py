@@ -192,8 +192,14 @@ class ReclaimWorkflow(DailyWorkflow):
 
         remaining = self.remaining_entries()
         log.info('垦荒拓野当前可用次数：%d', remaining)
-        for _ in range(remaining):
-            self.step('Reclaim.Start', click=True)
+        while remaining:
+            try:
+                self.step('Reclaim.Start', click=True)
+            except StepTimeout:
+                if self.remaining_entries() != 0:
+                    raise
+                log.info('开始垦荒已无法点击，大厅确认体力用尽')
+                break
             if self.high_score:
                 self.play_high_score()
             else:
@@ -203,8 +209,6 @@ class ReclaimWorkflow(DailyWorkflow):
                 log.warning('垦荒体力未减少，停止继续开局')
                 break
             remaining = updated
-            if not remaining:
-                break
         self.step('Reclaim.Back', click=True)
         self.step('Balance.ShanheReady')
         return True
