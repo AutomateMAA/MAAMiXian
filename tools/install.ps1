@@ -30,7 +30,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Install 64-bit Python 3.13 with the Windows py
 $ocrFiles = [ordered]@{
     'det.onnx' = '66C0F34CAAF432553710FD9973A7134D8CF924DB7109310C3D2562DCC39B209D'
     'rec.onnx' = '7DCF6298D77D2A6EB44C1EBEED990826CA895A9C68D955A3EACE00763D052949'
-    'keys.txt' = '769E7FA79BB297B5F18D8DBD149E364A45BC61F2B3F574E5EA836F0B261C23A6'
+    'keys.txt' = @(
+        'B5F2BFE2BDD9448429E3E82B51C789775D9B42F2403D082B00662EB77E401C5D'
+        '769E7FA79BB297B5F18D8DBD149E364A45BC61F2B3F574E5EA836F0B261C23A6'
+    )
 }
 $staging = (New-TemporaryFile).FullName
 Remove-Item -LiteralPath $staging
@@ -43,7 +46,7 @@ try {
         } else {
             Invoke-WebRequest -Uri "https://raw.githubusercontent.com/MaaXYZ/MaaCommonAssets/main/OCR/ppocr_v6/small/$name" -OutFile $download
         }
-        if ((Get-FileHash -LiteralPath $download).Hash -ne $ocrFiles[$name]) {
+        if ((Get-FileHash -LiteralPath $download).Hash -notin $ocrFiles[$name]) {
             throw "Unexpected OCR file checksum: $name"
         }
     }

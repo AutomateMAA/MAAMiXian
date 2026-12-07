@@ -3,7 +3,7 @@ name: Build MaaMiXian
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, 'fix/packaging-*']
     tags: ['v*']
   workflow_dispatch:
 
@@ -62,4 +62,4 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" dist/* \
-            --repo "$GITHUB_REPOSITORY" --verify-tag --draft --generate-notes
+            --repo "$GITHUB_REPOSITORY" --verify-tag --draft --notes-from-tag

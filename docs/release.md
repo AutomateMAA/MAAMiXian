@@ -33,7 +33,7 @@ git push -u origin main
 试装通过后，核对 `interface.json` 的 `version`，提交并推送，再给同一提交打标签。当前版本的命令如下：
 
 ```powershell
-git tag -a v1.1.0 -m "MaaMiXian 1.1.0"
+git tag -a v1.1.0 -m "修复已知问题&支持垦荒拓野"
 git push origin v1.1.0
 ```
 
