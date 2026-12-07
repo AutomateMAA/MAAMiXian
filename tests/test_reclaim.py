@@ -8,11 +8,36 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'agent'))
 from reclaim import ReclaimWorkflow, available_entries
-from reclaim_board import COLS, ROWS, Piece, best_move, clear_lines, grid_center, placements, read_board, recovery_move
+from reclaim_board import COLS, ROWS, Piece, best_move, clear_lines, drag_target, grid_center, placements, read_board, recovery_move
 from workflow import StepTimeout
 
 
 class ReclaimTests(unittest.TestCase):
+    def test_mirrored_l_retry_changes_horizontal_anchor(self):
+        piece = Piece(0, ((0, 2), (1, 2), (2, 0), (2, 1), (2, 2)), (1168, 175), (1, 2))
+        first = drag_target(piece, 4, 3, 0)
+        second = drag_target(piece, 4, 3, 1)
+        self.assertEqual(first, (768, 502))
+        self.assertEqual(second, (705, 502))
+
+    def test_manual_placement_during_no_move_wait_can_resume_round(self):
+        workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
+        workflow.step = Mock()
+        workflow.settle = Mock()
+        workflow.exit_result = Mock()
+        workflow.drag_piece = Mock()
+        piece = Piece(1, ((0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1)), (1126, 379), (1, 0))
+        workflow.board_state = Mock(side_effect=[
+            ('board', (1 << 64) - 1, (piece,), None),
+            ('board', 0, (piece,), None),
+            ('result', 0, (), None),
+        ])
+        with patch('reclaim.time.sleep'):
+            workflow.play_high_score()
+        workflow.drag_piece.assert_called_once()
+        workflow.exit_result.assert_called_once()
+        workflow.settle.assert_not_called()
+
     def test_dark_centers_on_planted_tiles_do_not_invalidate_board(self):
         image = np.full((720, 1280, 3), 94, dtype=np.uint8)
         for col in range(3, 8):

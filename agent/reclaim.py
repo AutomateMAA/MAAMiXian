@@ -8,7 +8,7 @@ import numpy as np
 
 from balanced import active_event
 from daily import DailyWorkflow
-from reclaim_board import SIZE, clear_lines, grid_center, read_board, read_piece, recovery_move
+from reclaim_board import SIZE, clear_lines, drag_target, read_board, read_piece, recovery_move
 from workflow import StepTimeout
 
 log = logging.getLogger('MaaMiXian')
@@ -90,15 +90,13 @@ class ReclaimWorkflow(DailyWorkflow):
         return 'unknown', 0, (), None
 
     def drag_piece(self, piece, row, col, retry):
-        grab_row, grab_col = piece.grab
-        dest_x, dest_y = grid_center(row + grab_row, col + grab_col)
-        offset_y = (24, 0, 48, -24)[retry]
+        destination = drag_target(piece, row, col, retry)
         # Keep the entire touch gesture inside the framework. Splitting it
         # around a screenshot caused a native access violation on MuMu.
         self.remaining()
         result = self.ctx.run_task('Reclaim.Drag', {'Reclaim.Drag': {
             'begin': list(piece.source),
-            'end': [dest_x, dest_y + offset_y],
+            'end': list(destination),
         }})
         if result is None or not result.status.succeeded:
             raise StepTimeout('垦荒地块拖动失败')
@@ -109,22 +107,31 @@ class ReclaimWorkflow(DailyWorkflow):
         state, board, tray, _ = self.board_state()
         misses = []
         moves = 0
+        stagnant = 0
         reason = '棋盘读数未稳定'
         deadline = time.monotonic() + 900
         while state == 'board' and time.monotonic() < deadline:
             move = recovery_move(board, tray, misses)
             if move is None:
-                # The game shows the result automatically when no pieces fit.
-                try:
-                    self.step('Reclaim.Result')
-                except StepTimeout:
-                    if self.ctx.tasker.stopping:
-                        raise
-                else:
-                    self.exit_result()
-                    return
-                reason = '未找到可靠落点'
-                break
+                # A manual placement or a refill may be in progress. Keep
+                # reading the board while waiting for the natural result.
+                time.sleep(.5)
+                state, updated, next_tray, _ = self.board_state()
+                if state != 'board':
+                    break
+                before = board, tuple((p.slot, p.cells) for p in tray)
+                after = updated, tuple((p.slot, p.cells) for p in next_tray)
+                if before != after:
+                    board, tray = updated, next_tray
+                    misses.clear()
+                    stagnant = 0
+                    log.info('等待结算期间棋盘已变化，继续规划垦荒落点')
+                    continue
+                stagnant += 1
+                if stagnant >= 8:
+                    reason = '未找到可靠落点'
+                    break
+                continue
             piece, row, col = move
             key = (piece.slot, row, col)
             retry = misses.count(key)
@@ -135,6 +142,7 @@ class ReclaimWorkflow(DailyWorkflow):
             signature = lambda items: tuple((item.slot, item.cells) for item in items)
             if updated != board or signature(next_tray) != signature(tray):
                 moves += 1
+                stagnant = 0
                 misses.clear()
                 placed = sum(1 << ((row + r) * SIZE + col + c) for r, c in piece.cells)
                 expected, lines = clear_lines(board | placed)

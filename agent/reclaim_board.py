@@ -106,6 +106,24 @@ def grid_center(row, col):
     return ORIGIN[0] + STEP * col, ORIGIN[1] + STEP * row
 
 
+def drag_target(piece, row, col, retry):
+    """Try a different horizontal anchor for shapes with an empty center."""
+    grab_row, grab_col = piece.grab
+    x, y = grid_center(row + grab_row, col + grab_col)
+    center_col = max(c for _, c in piece.cells) / 2
+    center_shift = round((center_col - grab_col) * STEP)
+    if abs(center_shift) >= STEP - 1:
+        # A long L can only be grabbed from its arms. The held preview
+        # may be anchored closer to the shape center than to that cell.
+        x_offset, y_offset = (
+            (0, 24), (center_shift, 24),
+            (center_shift // 2, 48), (center_shift + center_shift // 2, 24),
+        )[retry]
+    else:
+        x_offset, y_offset = ((0, 24), (0, 0), (0, 48), (0, -24))[retry]
+    return x + x_offset, y + y_offset
+
+
 @lru_cache(maxsize=128)
 def placements(cells):
     height = max(r for r, _ in cells) + 1
