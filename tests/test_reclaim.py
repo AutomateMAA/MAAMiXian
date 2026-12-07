@@ -106,6 +106,25 @@ class ReclaimTests(unittest.TestCase):
         self.assertNotIn(call('Reclaim.Confirm', click=True), workflow.step.call_args_list)
         workflow.step.assert_any_call('Reclaim.Exit', click=True)
 
+    def test_count_mode_repeats_until_lobby_entries_are_empty(self):
+        workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
+        workflow.root = ROOT
+        workflow.high_score = False
+        workflow.snapshot = Mock()
+        workflow.hit = Mock(side_effect=lambda name, _: name == 'Reclaim.Lobby')
+        workflow.step = Mock()
+        workflow.settle = Mock()
+        workflow.remaining_entries = Mock(side_effect=[2, 1, 0])
+        with patch('reclaim.active_event', return_value=True):
+            self.assertTrue(workflow.reclaim())
+        self.assertEqual(workflow.settle.call_count, 2)
+        self.assertEqual(workflow.step.call_args_list, [
+            call('Reclaim.Start', click=True),
+            call('Reclaim.Start', click=True),
+            call('Reclaim.Back', click=True),
+            call('Balance.ShanheReady'),
+        ])
+
     def test_clear_intersecting_row_and_column_together(self):
         board = ROWS[0] | COLS[0] | (1 << 9)
         self.assertEqual(clear_lines(board), (1 << 9, 2))

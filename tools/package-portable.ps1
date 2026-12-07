@@ -35,6 +35,7 @@ try {
             Copy-Item -LiteralPath $item.FullName -Destination $app -Recurse -Force
         }
     }
+    Rename-Item -LiteralPath "$app/MFAAvalonia.exe" -NewName 'MaaMiXian.exe'
     $project = "MaaMiXian-v$version-project.zip"
     Expand-Archive -LiteralPath "$dist/$project" -DestinationPath "$work/project"
     foreach ($name in @('agent','resource','Assets','interface.json','README.md','THIRD_PARTY_NOTICES.md','docs','requirements.txt')) {
@@ -44,6 +45,7 @@ try {
         Copy-Item -LiteralPath "$work/project/LICENSE" -Destination "$app/LICENSE-MaaMiXian.txt"
     }
     Copy-Item -LiteralPath "$app/Assets/logo.ico" -Destination "$app/logo.ico" -Force
+    & python "$PSScriptRoot/embed_exe_icon.py" "$app/MaaMiXian.exe" "$app/logo.ico"
 
     Expand-Archive -LiteralPath $PythonArchive -DestinationPath "$app/python"
     @('python313.zip', '.', 'Lib/site-packages', 'import site') |

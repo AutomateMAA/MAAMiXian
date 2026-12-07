@@ -100,15 +100,15 @@
     "next": []
   },
   "Reclaim.Exit": {
-    "recognition": "TemplateMatch",
-    "template": "reclaim/exit.png",
+    "recognition": "OCR",
+    "expected": "^退出$",
     "roi": [
       125,
       364,
       190,
-      72
+      165
     ],
-    "threshold": 0.84,
+    "threshold": 0.72,
     "action": "Click",
     "timeout": 5000,
     "next": []

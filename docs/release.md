@@ -3,7 +3,7 @@
 ## 在 Windows x64 安装
 
 1. 从 Release 下载 Windows x64 的 `MaaMiXian-v版本-win-x64-MFAA.zip`，完整解压到可写目录。
-2. 启动模拟器并开启 ADB，双击 `MFAAvalonia.exe`。首次选择设备、连接并添加所需任务。客户端启动提示缺少 Windows 运行库时，按 MFAAvalonia 的说明安装 .NET 10 Desktop Runtime 或 VC++ x64 运行库。
+2. 启动模拟器并开启 ADB，双击 `MaaMiXian.exe`。首次选择设备、连接并添加所需任务。客户端启动提示缺少 Windows 运行库时，按 MFAAvalonia 的说明安装 .NET 10 Desktop Runtime 或 VC++ x64 运行库。
 3. 先单独试跑一项任务。升级时建议解压到新目录，需要沿用设置时备份并迁移自己的 `config/`。
 
 便携包内已包含 MFAAvalonia、Python Agent、OCR 和任务配置。Release 的 `-project.zip` 可用于手动集成，GitHub 自动生成的 Source code ZIP 用于查看源码。每个打包附件旁都有 `.zip.sha256`，可用 `Get-FileHash` 核对。
