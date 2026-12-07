@@ -35,6 +35,7 @@ try {
             Copy-Item -LiteralPath $item.FullName -Destination $app -Recurse -Force
         }
     }
+    Rename-Item -LiteralPath "$app/MFAAvalonia.exe" -NewName 'MaaMiXian.exe'
     $project = "MaaMiXian-v$version-project.zip"
     Expand-Archive -LiteralPath "$dist/$project" -DestinationPath "$work/project"
     foreach ($name in @('agent','resource','Assets','interface.json','README.md','THIRD_PARTY_NOTICES.md','docs','requirements.txt')) {

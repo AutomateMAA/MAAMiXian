@@ -33,7 +33,7 @@
 
 ## 安装
 
-在 [GitHub Releases](https://github.com/AutomateMAA/MAAMiXian/releases/latest) 的 **Assets** 下下载 `MaaMiXian-v版本-win-x64-MFAA.zip`。完整解压后，双击根目录的 `MFAAvalonia.exe`。首次在客户端选择模拟器并配置任务。GitHub 自动生成的 **Source code** 压缩包仅包含源码。安装和发版步骤见 [安装与发布](docs/release.md)。
+在 [GitHub Releases](https://github.com/AutomateMAA/MAAMiXian/releases/latest) 的 **Assets** 下下载 `MaaMiXian-v版本-win-x64-MFAA.zip`。完整解压后，双击根目录的 `MaaMiXian.exe`。首次在客户端选择模拟器并配置任务。GitHub 自动生成的 **Source code** 压缩包仅包含源码。安装和发版步骤见 [安装与发布](docs/release.md)。
 
 
 ## 文件说明
