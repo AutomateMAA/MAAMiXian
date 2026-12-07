@@ -58,6 +58,42 @@
       ]
     },
     {
+      "name": "StaminaFarm",
+      "label": "体力刷取（基础训练）",
+      "entry": "StaminaFarm",
+      "option": [
+        "FarmMaterial",
+        "FarmCount",
+        "FarmReserve",
+        "FarmAdjustAffinity"
+      ],
+      "description": "九种材料关速通，指定总次数或刷到当前体力不足；支持保留体力和好感满时一键调整。",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
+    },
+    {
+      "name": "BalancedFarm",
+      "label": "智能均衡刷材料（活动）",
+      "entry": "BalancedFarm",
+      "description": "任务开始扫描一次库存，选择最少材料的活动关卡，刷到设定次数或体力不足后返回主页。",
+      "option": [
+        "BalanceTier",
+        "BalanceCount",
+        "BalanceReserve",
+        "BalanceAdjustAffinity"
+      ],
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
+    },
+    {
       "label": "器者征集",
       "description": "领取结果并重新征集，支持一键加速循环和不足4次的余数批次。默认不消耗加速道具。",
       "name": "Recruitment",
@@ -73,6 +109,23 @@
       ]
     },
     {
+      "name": "CompanyCollect",
+      "label": "派遣公司收取",
+      "entry": "CompanyCollect",
+      "option": [
+        "CollectResources",
+        "CollectAffinity",
+        "UseMachine"
+      ],
+      "description": "分别控制收取资源、获取感应和博行易物机；关闭奖励弹窗后返回主页，易物机投币一次。",
+      "group": [
+        "daily"
+      ],
+      "resource": [
+        "Official"
+      ]
+    },
+    {
       "name": "Tea",
       "label": "饮茶",
       "entry": "Tea",
@@ -80,33 +133,6 @@
         "TeaCount"
       ],
       "description": "默认使用第一种茶叶，按设置次数泡茶；优先邀请红心小于10的器者，对话优先红心选项，否则选最下方，完成后返回主页。",
-      "group": [
-        "daily"
-      ],
-      "resource": [
-        "Official"
-      ]
-    },
-    {
-      "name": "Mail",
-      "label": "领取邮件",
-      "description": "全部领取邮件附件，关闭奖励后返回主页。",
-      "entry": "Mail",
-      "group": [
-        "daily"
-      ],
-      "resource": [
-        "Official"
-      ]
-    },
-    {
-      "name": "TaskRewards",
-      "label": "领取任务奖励",
-      "description": "领取日常和周常任务奖励，可选领取游历的任务与奖励。只点击全部领取。",
-      "entry": "TaskRewards",
-      "option": [
-        "ClaimTravel"
-      ],
       "group": [
         "daily"
       ],
@@ -139,15 +165,10 @@
       ]
     },
     {
-      "name": "CompanyCollect",
-      "label": "派遣公司收取",
-      "entry": "CompanyCollect",
-      "option": [
-        "CollectResources",
-        "CollectAffinity",
-        "UseMachine"
-      ],
-      "description": "分别控制收取资源、获取感应和博行易物机；关闭奖励弹窗后返回主页，易物机投币一次。",
+      "name": "Mail",
+      "label": "领取邮件",
+      "description": "全部领取邮件附件，关闭奖励后返回主页。",
+      "entry": "Mail",
       "group": [
         "daily"
       ],
@@ -156,33 +177,12 @@
       ]
     },
     {
-      "name": "StaminaFarm",
-      "label": "体力刷取（基础训练）",
-      "entry": "StaminaFarm",
+      "name": "TaskRewards",
+      "label": "领取任务奖励",
+      "description": "领取日常和周常任务奖励，可选领取游历的任务与奖励。只点击全部领取。",
+      "entry": "TaskRewards",
       "option": [
-        "FarmMaterial",
-        "FarmCount",
-        "FarmReserve",
-        "FarmAdjustAffinity"
-      ],
-      "description": "九种材料关速通，指定总次数或刷到当前体力不足；支持保留体力和好感满时一键调整。",
-      "group": [
-        "daily"
-      ],
-      "resource": [
-        "Official"
-      ]
-    },
-    {
-      "name": "BalancedFarm",
-      "label": "智能均衡刷材料（活动）",
-      "entry": "BalancedFarm",
-      "description": "任务开始扫描一次库存，选择最少材料的活动关卡，刷到设定次数或体力不足后返回主页。",
-      "option": [
-        "BalanceTier",
-        "BalanceCount",
-        "BalanceReserve",
-        "BalanceAdjustAffinity"
+        "ClaimTravel"
       ],
       "group": [
         "daily"
@@ -1219,19 +1219,23 @@
           "enabled": false
         },
         {
+          "name": "StaminaFarm",
+          "enabled": false
+        },
+        {
+          "name": "BalancedFarm",
+          "enabled": false
+        },
+        {
           "name": "Recruitment",
           "enabled": false
         },
         {
+          "name": "CompanyCollect",
+          "enabled": false
+        },
+        {
           "name": "Tea",
-          "enabled": false
-        },
-        {
-          "name": "Mail",
-          "enabled": false
-        },
-        {
-          "name": "TaskRewards",
           "enabled": false
         },
         {
@@ -1243,15 +1247,11 @@
           "enabled": false
         },
         {
-          "name": "CompanyCollect",
+          "name": "Mail",
           "enabled": false
         },
         {
-          "name": "StaminaFarm",
-          "enabled": false
-        },
-        {
-          "name": "BalancedFarm",
+          "name": "TaskRewards",
           "enabled": false
         },
         {
