@@ -18,7 +18,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.step = Mock()
         workflow.drag_piece = Mock()
         workflow.exit_result = Mock()
-        piece = Piece(0, ((0, 0),), (1138, 175), (0, 0))
+        piece = Piece(0, ((0, 0),), (1138, 175))
         workflow.board_state = Mock(side_effect=[
             ('board', 0, (piece,), None),
             ('board', 1, (piece,), None),
@@ -29,12 +29,22 @@ class ReclaimTests(unittest.TestCase):
         self.assertEqual(workflow.drag_piece.call_count, 2)
         workflow.exit_result.assert_called_once()
 
-    def test_mirrored_l_retry_changes_horizontal_anchor(self):
-        piece = Piece(0, ((0, 2), (1, 2), (2, 0), (2, 1), (2, 2)), (1168, 175), (1, 2))
-        first = drag_target(piece, 4, 3, 0)
-        second = drag_target(piece, 4, 3, 1)
-        self.assertEqual(first, (768, 502))
-        self.assertEqual(second, (705, 502))
+    def test_drag_target_centers_preview_even_when_grabbed_at_edge(self):
+        elbow = Piece(0, ((0, 2), (1, 2), (2, 0), (2, 1), (2, 2)), (1168, 175))
+        self.assertEqual(drag_target(elbow, 4, 3, 0), (705, 578))
+        self.assertEqual(drag_target(elbow, 4, 3, 1), (705, 554))
+
+    def test_drag_target_at_board_edges_matches_measured_preview(self):
+        zigzag = Piece(0, ((0, 0), (0, 1), (1, 1), (1, 2)), (1140, 161))
+        rectangle = Piece(1, ((0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1)), (1126, 379))
+        corner = Piece(2, ((0, 0), (0, 1), (1, 1)), (1127, 568))
+        for piece, row, col, destination in (
+            (zigzag, 0, 0, (516, 285)),
+            (rectangle, 0, 5, (800, 326)),
+            (corner, 6, 0, (485, 663)),
+        ):
+            with self.subTest(piece=piece):
+                self.assertEqual(drag_target(piece, row, col, 0), destination)
 
     def test_manual_placement_during_no_move_wait_can_resume_round(self):
         workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
@@ -42,7 +52,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.settle = Mock()
         workflow.exit_result = Mock()
         workflow.drag_piece = Mock()
-        piece = Piece(1, ((0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1)), (1126, 379), (1, 0))
+        piece = Piece(1, ((0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1)), (1126, 379))
         workflow.board_state = Mock(side_effect=[
             ('board', (1 << 64) - 1, (piece,), None),
             ('board', 0, (piece,), None),
@@ -131,8 +141,8 @@ class ReclaimTests(unittest.TestCase):
 
     def test_planner_can_place_small_piece_first_to_make_room(self):
         board = ROWS[0] ^ 1
-        single = Piece(0, ((0, 0),), (0, 0), (0, 0))
-        bar = Piece(1, tuple((0, col) for col in range(5)), (0, 0), (0, 0))
+        single = Piece(0, ((0, 0),), (0, 0))
+        bar = Piece(1, tuple((0, col) for col in range(5)), (0, 0))
         piece, row, col = best_move(board, (single, bar))
         self.assertEqual((piece.slot, row, col), (0, 0, 0))
         mask = next(mask for r, c, mask in placements(piece.cells) if (r, c) == (row, col))
@@ -143,8 +153,8 @@ class ReclaimTests(unittest.TestCase):
                 '##..##.#', '###.....', '#.......', '##...###')
         board = sum(1 << (r * 8 + c) for r, line in enumerate(rows)
                     for c, cell in enumerate(line) if cell == '#')
-        elbow = Piece(0, ((0, 2), (1, 2), (2, 0), (2, 1), (2, 2)), (0, 0), (1, 2))
-        zigzag = Piece(2, ((0, 0), (0, 1), (1, 1), (1, 2)), (0, 0), (0, 1))
+        elbow = Piece(0, ((0, 2), (1, 2), (2, 0), (2, 1), (2, 2)), (0, 0))
+        zigzag = Piece(2, ((0, 0), (0, 1), (1, 1), (1, 2)), (0, 0))
         piece, row, col = recovery_move(board, (elbow, zigzag), [])
         self.assertEqual(piece.slot, 0)
         next_piece, next_row, next_col = recovery_move(board, (elbow, zigzag), [(piece.slot, row, col)])
@@ -171,11 +181,11 @@ class ReclaimTests(unittest.TestCase):
         workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
         workflow.remaining = Mock()
         workflow.ctx = Mock()
-        piece = Piece(0, ((0, 0),), (1138, 175), (0, 0))
+        piece = Piece(0, ((0, 0),), (1138, 175))
         with patch('reclaim.time.sleep'):
             workflow.drag_piece(piece, 0, 0, 0)
         workflow.ctx.run_task.assert_called_once_with('Reclaim.Drag', {'Reclaim.Drag': {
-            'begin': [1138, 175], 'end': [453, 187],
+            'begin': [1138, 175], 'end': [453, 243],
         }})
         self.assertEqual(workflow.ctx.tasker.controller.mock_calls, [])
 
@@ -183,7 +193,7 @@ class ReclaimTests(unittest.TestCase):
         workflow = ReclaimWorkflow.__new__(ReclaimWorkflow)
         workflow.step = Mock()
         workflow.settle = Mock()
-        piece = Piece(0, ((0, 0),), (1138, 175), (0, 0))
+        piece = Piece(0, ((0, 0),), (1138, 175))
         workflow.board_state = Mock(side_effect=[
             ('board', 0, (piece,), None), ('unknown', 0, (), None),
         ])
