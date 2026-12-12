@@ -9,6 +9,7 @@ import numpy as np
 SIZE = 8
 STEP = 63
 ORIGIN = (453, 163)  # Center of the top-left cell in a 1280×720 screenshot.
+DRAG_Y_ADJUSTMENTS = (0, -24, 24, -60)
 ROWS = tuple(255 << (8 * i) for i in range(SIZE))
 COLS = tuple(0x0101010101010101 << i for i in range(SIZE))
 LINES = ROWS + COLS
@@ -19,7 +20,6 @@ class Piece:
     slot: int
     cells: tuple[tuple[int, int], ...]
     source: tuple[int, int]
-    grab: tuple[int, int]
 
 
 def pixel_bounds(mask, minimum=10):
@@ -99,7 +99,7 @@ def read_piece(image, slot):
     index = min(range(len(cells)), key=lambda i: (
         (cells[i][0] - (rows - 1) / 2) ** 2 + (cells[i][1] - (cols - 1) / 2) ** 2
     ))
-    return Piece(slot, tuple(cells), centers[index], cells[index])
+    return Piece(slot, tuple(cells), centers[index])
 
 
 def grid_center(row, col):
@@ -107,21 +107,15 @@ def grid_center(row, col):
 
 
 def drag_target(piece, row, col, retry):
-    """Try a different horizontal anchor for shapes with an empty center."""
-    grab_row, grab_col = piece.grab
-    x, y = grid_center(row + grab_row, col + grab_col)
-    center_col = max(c for _, c in piece.cells) / 2
-    center_shift = round((center_col - grab_col) * STEP)
-    if abs(center_shift) >= STEP - 1:
-        # A long L can only be grabbed from its arms. The held preview
-        # may be anchored closer to the shape center than to that cell.
-        x_offset, y_offset = (
-            (0, 24), (center_shift, 24),
-            (center_shift // 2, 48), (center_shift + center_shift // 2, 24),
-        )[retry]
-    else:
-        x_offset, y_offset = ((0, 24), (0, 0), (0, 48), (0, -24))[retry]
-    return x + x_offset, y + y_offset
+    # The preview is centered horizontally on the touch even when picked
+    # up from an outer cell. Its center floats farther above taller pieces'
+    # touch points (about 90 px for two rows and 100 px for three at 720p).
+    height = max(r for r, _ in piece.cells) + 1
+    width = max(c for _, c in piece.cells) + 1
+    x, y = grid_center(row, col)
+    x += round((width - 1) * STEP / 2)
+    y += round((height - 1) * STEP / 2) + 70 + 10 * height
+    return x, y + DRAG_Y_ADJUSTMENTS[retry]
 
 
 @lru_cache(maxsize=128)
@@ -207,10 +201,8 @@ def recovery_move(board, pieces, misses):
             return move
 
     # Try other offsets only after giving the untouched placements a chance.
-    # Each placement may be attempted with at most four distinct offsets.
-    exhausted = {move for move, count in attempts.items() if count >= 4}
-    exhausted.add(misses[-1])
-    move = best_move(board, pieces, exhausted)
+    exhausted = {move for move, count in attempts.items() if count >= len(DRAG_Y_ADJUSTMENTS)}
+    move = best_move(board, pieces, exhausted | {misses[-1]})
     if move is not None:
         return move
-    return best_move(board, pieces, {move for move, count in attempts.items() if count >= 4})
+    return best_move(board, pieces, exhausted)
