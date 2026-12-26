@@ -123,24 +123,24 @@ class BalancedWorkflow(FarmingWorkflow):
     def navigate_event(self,stage):
         cfg=self.cfg
         if not active_event(cfg):raise StepTimeout('活动未开始或已经结束，普通关均衡暂不支持')
-        self.step(cfg['entry_node'],click=True);self.step(cfg['ready_node'])
-        self.step(cfg['battle_node'],click=True);self.step(cfg['map_node'])
-        if cfg.get('tab_node') and not self.matched(cfg['selected_node']):
-            self.step(cfg['tab_node'],click=True)
+        if stage not in cfg['stages']:
+            raise ValueError('活动未配置该关卡：'+stage)
+        for name in cfg['route']:
+            self.step(name,click=self.nodes[name]['action']=='Click')
         self.step(cfg['selected_node'])
         pattern=re.escape(cfg['stage_prefix'])+r'\s*[·•・.：:]?\s*0?'+str(int(stage))+r'(?!\d)'
         node=self.nodes[cfg['stage_node']];node['expected']=pattern
         self.nodes['Stamina.VerifyStage']['expected']=pattern
-        for attempt in range(cfg.get('max_stage_swipes',12)+1):
+        for swipe in [None, *cfg['stage_swipes']]:
+            if swipe:
+                self.step(cfg['selected_node'])
+                self.swipe(swipe)
+                self.step(cfg['selected_node'])
             hit=self.matched(cfg['stage_node'])
             if hit and hit.best_result:
-                x,y,w,h=hit.best_result.box
-                if x+w<=1250:
-                    self.step(cfg['stage_node'],click=True)
-                    self.step('Stamina.VerifyStage');return
-            if attempt==cfg.get('max_stage_swipes',12):break
-            self.step(cfg['map_node'])
-            self.swipe((1080,370,320,370) if attempt<8 else (320,370,1080,370))
+                self.step(cfg['stage_node'],click=True)
+                self.step('Stamina.VerifyStage')
+                return
         raise StepTimeout('未找到活动关卡：'+stage)
 
     def navigate(self):
