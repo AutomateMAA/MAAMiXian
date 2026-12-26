@@ -125,7 +125,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.step = Mock()
         workflow.settle = Mock()
         workflow.remaining_entries = Mock(side_effect=[2, 1, 0])
-        with patch('reclaim.active_event', return_value=True):
+        with patch('reclaim.json.loads', return_value={'name': '山河有灵'}), patch('reclaim.active_event', return_value=True):
             self.assertTrue(workflow.reclaim())
         self.assertEqual(workflow.settle.call_count, 2)
         self.assertEqual(workflow.step.call_args_list, [
