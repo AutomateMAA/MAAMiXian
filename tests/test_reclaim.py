@@ -100,7 +100,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.step = Mock()
         workflow.settle = Mock()
         workflow.remaining_entries = Mock(side_effect=[3, 3])
-        with patch('reclaim.active_event', return_value=True):
+        with patch('reclaim.json.loads', return_value={'name': '山河有灵'}), patch('reclaim.active_event', return_value=True):
             self.assertTrue(workflow.reclaim())
         workflow.settle.assert_called_once()
         self.assertEqual(workflow.step.call_args_list, [
@@ -125,7 +125,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.step = Mock()
         workflow.settle = Mock()
         workflow.remaining_entries = Mock(side_effect=[2, 1, 0])
-        with patch('reclaim.active_event', return_value=True):
+        with patch('reclaim.json.loads', return_value={'name': '山河有灵'}), patch('reclaim.active_event', return_value=True):
             self.assertTrue(workflow.reclaim())
         self.assertEqual(workflow.settle.call_count, 2)
         self.assertEqual(workflow.step.call_args_list, [
@@ -172,7 +172,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.settle = Mock()
         workflow.play_high_score = Mock()
         workflow.remaining_entries = Mock(side_effect=[1, 0])
-        with patch('reclaim.active_event', return_value=True):
+        with patch('reclaim.json.loads', return_value={'name': '山河有灵'}), patch('reclaim.active_event', return_value=True):
             self.assertTrue(workflow.reclaim())
         workflow.play_high_score.assert_called_once()
         workflow.settle.assert_not_called()
@@ -212,7 +212,7 @@ class ReclaimTests(unittest.TestCase):
         workflow.step = Mock()
         workflow.play_high_score = Mock()
         workflow.remaining_entries = Mock(return_value=0)
-        with patch('reclaim.active_event', return_value=True):
+        with patch('reclaim.json.loads', return_value={'name': '山河有灵'}), patch('reclaim.active_event', return_value=True):
             self.assertTrue(workflow.reclaim())
         workflow.step.assert_any_call('Reclaim.CancelSettle', click=True)
         self.assertNotIn(call('Reclaim.Confirm', click=True), workflow.step.call_args_list)

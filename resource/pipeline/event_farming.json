@@ -1,0 +1,86 @@
+{
+  "Balance.ChunqiuEntry": {
+    "recognition": "TemplateMatch",
+    "template": "balance/chunqiu/Entry.png",
+    "roi": [
+      0,
+      75,
+      255,
+      225
+    ],
+    "threshold": 0.82,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.ChunqiuBattle": {
+    "recognition": "TemplateMatch",
+    "template": "balance/chunqiu/Battle.png",
+    "roi": [
+      740,
+      260,
+      160,
+      185
+    ],
+    "threshold": 0.82,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.CaiyunTab": {
+    "recognition": "OCR",
+    "expected": "欲跨彩云",
+    "roi": [
+      640,
+      620,
+      185,
+      75
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.ChunqiuReview": {
+    "recognition": "TemplateMatch",
+    "template": "balance/chunqiu/Review.png",
+    "roi": [
+      1100,
+      130,
+      175,
+      85
+    ],
+    "threshold": 0.82,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.CaiyunList": {
+    "recognition": "TemplateMatch",
+    "template": "balance/chunqiu/List.png",
+    "roi": [
+      960,
+      20,
+      210,
+      90
+    ],
+    "threshold": 0.82,
+    "action": "DoNothing",
+    "timeout": 5000,
+    "next": []
+  },
+  "Balance.XunxianStage": {
+    "recognition": "OCR",
+    "expected": "寻仙",
+    "roi": [
+      898,
+      136,
+      218,
+      521
+    ],
+    "threshold": 0.65,
+    "action": "Click",
+    "timeout": 5000,
+    "next": []
+  }
+}

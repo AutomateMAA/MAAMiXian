@@ -26,8 +26,26 @@ class BalanceTests(unittest.TestCase):
   keys=[m['id'] for m in self.cfg['materials'] if m['tier']=='gold']
   self.assertEqual(choose_stage(self.counts,self.cfg['stages'],keys)[0],'mineral')
  def test_event_start_and_end_boundaries(self):
-  for date,result in [('2026-12-03T09:59:59+08:00',False),('2026-12-03T10:00:00+08:00',True),('2026-12-24T09:59:00+08:00',False)]:
+  for date,result in [('2026-12-24T09:59:59+08:00',False),('2026-12-24T10:00:00+08:00',True),('2027-01-14T09:59:59+08:00',True),('2027-01-14T10:00:00+08:00',False)]:
    self.assertEqual(active_event(self.cfg,datetime.fromisoformat(date)),result)
+ def test_review_scroll_and_verify(self):
+  w=BalancedWorkflow(Mock(),{},Path(__file__).resolve().parents[1])
+  w.step=Mock();w.swipe=Mock();w.matched=Mock(side_effect=[None,Mock()])
+  with patch('balanced.active_event',return_value=True):w.navigate_event('07')
+  self.assertEqual([c.args[0] for c in w.step.call_args_list[:4]],self.cfg['route'])
+  w.swipe.assert_called_once_with([1072,528,1072,304])
+  w.step.assert_called_with('Stamina.VerifyStage')
+  pattern=w.nodes['Stamina.VerifyStage']['expected']
+  self.assertRegex('寻仙 · 07',pattern)
+  self.assertNotRegex('寻仙 · 17',pattern)
+  with patch('balanced.active_event',return_value=True):
+   with self.assertRaises(ValueError):w.navigate_event('13')
+ def test_companion_changes_route(self):
+  for key,a,b,first,second in [('gem','mineral','wax','09','12'),('silk','lacquer','nitride','05','08')]:
+   counts=dict(self.counts);counts[key]=0
+   for material,stage in [(a,first),(b,second)]:
+    counts[a]=counts[b]=100;counts[material]=1
+    self.assertEqual(choose_stage(counts,self.cfg['stages'],counts),(key,stage))
  def test_scans_once_then_spends_stamina_on_same_stage(self):
   w=BalancedWorkflow.__new__(BalancedWorkflow)
   w.cfg=self.cfg;w.tier='all';w.limit=0;w.reserve=0;w.completed=0
